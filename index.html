@@ -20,6 +20,16 @@
 <link rel="icon" type="image/png" href="/icon.png">
 <link rel="apple-touch-icon" href="/icon.png">
 <meta name="theme-color" content="#0E3B31">
+<style>
+/* mobile nav: collapse text links on phones, compact the CTA on small phones */
+@media (max-width: 680px) {
+  .nav-link { display: none; }
+}
+@media (max-width: 400px) {
+  .nav-wordmark { font-size: 18px !important; }
+  .nav-cta { padding: 10px 14px !important; font-size: 14px !important; }
+}
+</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"HappySpoon","url":"https://happyspoonapp.com","logo":"https://happyspoonapp.com/icon.png","email":"hello@happyspoonapp.com"},{"@type":"SoftwareApplication","name":"HappySpoon","operatingSystem":"iOS, Android","applicationCategory":"LifestyleApplication","description":"HappySpoon plans your household's whole week of meals around your goals and rules — breakfast, lunch, and dinner, plus one consolidated shopping list. Set your rules once; cook all week without deciding.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}]}</script>
 <style>/* vietnamese */
 @font-face {
@@ -528,12 +538,12 @@
     <div class="wrap" style="display:flex; align-items:center; justify-content:space-between; height:72px;">
       <div style="display:flex; align-items:center; gap:11px;">
         <span aria-hidden="true" style="display:block; width:34px; height:34px; border-radius:8px; background:#0E3B31; overflow:hidden; position:relative;"><span style="position:absolute; top:50%; left:50%; width:200px; height:200px; transform:translate(-50%,-50%) scale(0.17);"><span style="position:absolute; top:52px; left:0; right:0; display:flex; gap:14px; justify-content:center;"><span style="width:24px; height:24px; border-radius:50%; background:#DBE070;"></span><span style="width:30px; height:30px; border-radius:50%; background:#9FCB86; margin-top:-6px;"></span><span style="width:24px; height:24px; border-radius:50%; background:#E7C6AC;"></span></span><span style="position:absolute; bottom:38px; left:50%; transform:translateX(-50%); width:132px; height:66px; background:#F4F0E6; border-radius:0 0 999px 999px;"></span></span></span>
-        <span style="font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:21px; letter-spacing:-0.4px;">HappySpoon</span>
+        <span style="font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:21px; letter-spacing:-0.4px;" class="nav-wordmark">HappySpoon</span>
       </div>
-      <div style="display:flex; align-items:center; gap:28px;">
-        <a href="#how" style="font-weight:600; font-size:15px; color:#5B6B62;">How it works</a>
-        <a href="#rules" style="font-weight:600; font-size:15px; color:#5B6B62;">Your rules</a>
-        <a href="#start" style="background:#0E3B31; color:#F4F0E6; font-weight:700; font-size:15px; padding:11px 20px; border-radius:12px;">Plan your first week</a>
+      <div class="nav-links" style="display:flex; align-items:center; gap:28px;">
+        <a href="#how" class="nav-link" style="font-weight:600; font-size:15px; color:#5B6B62;">How it works</a>
+        <a href="#rules" class="nav-link" style="font-weight:600; font-size:15px; color:#5B6B62;">Your rules</a>
+        <a href="#start" class="nav-cta" style="background:#0E3B31; color:#F4F0E6; font-weight:700; font-size:15px; padding:11px 20px; border-radius:12px;">Plan your first week</a>
       </div>
     </div>
   </nav>

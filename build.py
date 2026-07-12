@@ -45,6 +45,23 @@ template = template.replace("</head>", helmet_inner + "\n</head>")
 template = template.replace("sc-camel-view-box", "viewBox")
 template = template.replace("<html>", '<html lang="en">')
 
+# ── mobile nav: class hooks + media rules (the only rigid row on the page —
+# logo + two text links + CTA ≈ 590px, collides under ~680px) ──
+template = template.replace('<a href="#how" style=', '<a href="#how" class="nav-link" style=')
+template = template.replace('<a href="#rules" style=', '<a href="#rules" class="nav-link" style=')
+template = template.replace(
+    '<a href="#start" style="background:#0E3B31;',
+    '<a href="#start" class="nav-cta" style="background:#0E3B31;',
+)
+template = template.replace(
+    '<div style="display:flex; align-items:center; gap:28px;">',
+    '<div class="nav-links" style="display:flex; align-items:center; gap:28px;">',
+)
+template = template.replace(
+    "font-weight:800; font-size:21px; letter-spacing:-0.4px;\">HappySpoon</span>",
+    "font-weight:800; font-size:21px; letter-spacing:-0.4px;\" class=\"nav-wordmark\">HappySpoon</span>",
+)
+
 # ── 3. resolve template data (mirrors the dc-script renderVals) ─────────────
 raw_plan = [
     ("Breakfast", "Greek yogurt, berries & granola", "5 min", True),
@@ -159,6 +176,16 @@ head = f"""<title>{TITLE}</title>
 <link rel="icon" type="image/png" href="/icon.png">
 <link rel="apple-touch-icon" href="/icon.png">
 <meta name="theme-color" content="#0E3B31">
+<style>
+/* mobile nav: collapse text links on phones, compact the CTA on small phones */
+@media (max-width: 680px) {{
+  .nav-link {{ display: none; }}
+}}
+@media (max-width: 400px) {{
+  .nav-wordmark {{ font-size: 18px !important; }}
+  .nav-cta {{ padding: 10px 14px !important; font-size: 14px !important; }}
+}}
+</style>
 <script type="application/ld+json">{{"@context":"https://schema.org","@graph":[{{"@type":"Organization","name":"HappySpoon","url":"{SITE}","logo":"{SITE}/icon.png","email":"hello@happyspoonapp.com"}},{{"@type":"SoftwareApplication","name":"HappySpoon","operatingSystem":"iOS, Android","applicationCategory":"LifestyleApplication","description":"{DESC}","offers":{{"@type":"Offer","price":"0","priceCurrency":"USD"}}}}]}}</script>"""
 template = template.replace('<meta name="viewport" content="width=device-width, initial-scale=1">',
                             '<meta name="viewport" content="width=device-width, initial-scale=1">\n' + head)
@@ -180,6 +207,16 @@ def legal_page(slug, title, body):
 <meta name="robots" content="index,follow">
 <link rel="icon" type="image/png" href="/icon.png">
 <meta name="theme-color" content="#0E3B31">
+<style>
+/* mobile nav: collapse text links on phones, compact the CTA on small phones */
+@media (max-width: 680px) {{
+  .nav-link {{ display: none; }}
+}}
+@media (max-width: 400px) {{
+  .nav-wordmark {{ font-size: 18px !important; }}
+  .nav-cta {{ padding: 10px 14px !important; font-size: 14px !important; }}
+}}
+</style>
 <style>{font_css}
 body {{ margin:0; background:#F4F0E6; color:#16352C; font-family:'Plus Jakarta Sans',-apple-system,sans-serif; }}
 .wrap {{ max-width:720px; margin:0 auto; padding:0 24px; }}
