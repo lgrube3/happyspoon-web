@@ -25,5 +25,18 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.happyspoonapp.com"
+        }
+      ],
+      "destination": "https://happyspoonapp.com/$1",
+      "permanent": true
+    }
   ]
 }
