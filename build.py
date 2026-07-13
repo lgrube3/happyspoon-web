@@ -11,6 +11,8 @@ import json, re, base64, gzip, os, html
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(ROOT, "_source", "bundle.html")
 SITE = "https://happyspoonapp.com"
+APP_STORE_URL = "https://apps.apple.com/us/app/happyspoon-easy-meal-planning/id6790193157"
+APP_STORE_ID = "6790193157"
 TODAY = "2026-07-12"
 
 s = open(SRC).read()
@@ -138,20 +140,21 @@ template = re.sub(
 template = template.replace('<a href="#" style="color:#7A897F;">Privacy</a>', '<a href="/privacy" style="color:#7A897F;">Privacy</a>')
 template = template.replace('<a href="#" style="color:#7A897F;">Terms</a>', '<a href="/terms" style="color:#7A897F;">Terms</a>')
 template = template.replace('<a href="#" style="color:#7A897F;">Contact</a>', '<a href="mailto:hello@happyspoonapp.com" style="color:#7A897F;">Contact</a>')
-# Store badges + the lime CTA: the app isn't live yet — render as quiet
-# non-links so nothing on the page dead-ends. Swap for real store URLs at
-# launch (search for data-store-badge).
+# iOS is live — App Store badges and the lime CTA link to the store.
+# Google Play is still pending: keep those badges as quiet non-links.
+template = template.replace(
+    '<a href="#" aria-label="Download on the App Store"',
+    f'<a href="{APP_STORE_URL}" aria-label="Download on the App Store"',
+)
 template = re.sub(
-    r'<a href="#" (aria-label="[^"]*") style="([^"]*)"',
-    r'<span \1 data-store-badge title="Coming soon" style="\2 opacity:.55; cursor:default;"',
-    template,
+    r'<a href="#" (aria-label="Get it on Google Play") style="([^"]*)"(.*?)</a>',
+    r'<span \1 data-store-badge title="Coming soon" style="\2 opacity:.55; cursor:default;"\3</span>',
+    template, flags=re.S,
 )
 template = template.replace(
     '<a href="#" style="background:#B9EA6E; color:#0E3B31; font-weight:700; font-size:17px; padding:17px 34px; border-radius:14px;">Plan your first week</a>',
-    '<span data-store-badge title="Coming soon to the App Store and Google Play" style="display:inline-block; background:#B9EA6E; color:#0E3B31; font-weight:700; font-size:17px; padding:17px 34px; border-radius:14px; cursor:default;">Coming soon</span>',
+    f'<a href="{APP_STORE_URL}" style="display:inline-block; background:#B9EA6E; color:#0E3B31; font-weight:700; font-size:17px; padding:17px 34px; border-radius:14px;">Plan your first week</a>',
 )
-# matching close tags for the badge spans we converted
-template = re.sub(r"(</span>\s*)</a>", r"\1</span>", template)
 
 # ── 6. SEO head ──────────────────────────────────────────────────────────────
 TITLE = "HappySpoon — Every meal, handled. Weekly meal planning for your household"
@@ -176,6 +179,7 @@ head = f"""<title>{TITLE}</title>
 <link rel="icon" type="image/png" href="/icon.png">
 <link rel="apple-touch-icon" href="/icon.png">
 <meta name="theme-color" content="#0E3B31">
+<meta name="apple-itunes-app" content="app-id={APP_STORE_ID}">
 <style>
 /* mobile nav: collapse text links on phones, compact the CTA on small phones */
 @media (max-width: 680px) {{
@@ -186,7 +190,7 @@ head = f"""<title>{TITLE}</title>
   .nav-cta {{ padding: 10px 14px !important; font-size: 14px !important; }}
 }}
 </style>
-<script type="application/ld+json">{{"@context":"https://schema.org","@graph":[{{"@type":"Organization","name":"HappySpoon","url":"{SITE}","logo":"{SITE}/icon.png","email":"hello@happyspoonapp.com"}},{{"@type":"SoftwareApplication","name":"HappySpoon","operatingSystem":"iOS, Android","applicationCategory":"LifestyleApplication","description":"{DESC}","offers":{{"@type":"Offer","price":"0","priceCurrency":"USD"}}}}]}}</script>"""
+<script type="application/ld+json">{{"@context":"https://schema.org","@graph":[{{"@type":"Organization","name":"HappySpoon","url":"{SITE}","logo":"{SITE}/icon.png","email":"hello@happyspoonapp.com"}},{{"@type":"SoftwareApplication","name":"HappySpoon","operatingSystem":"iOS, Android","applicationCategory":"LifestyleApplication","description":"{DESC}","installUrl":"{APP_STORE_URL}","offers":{{"@type":"Offer","price":"0","priceCurrency":"USD"}}}}]}}</script>"""
 template = template.replace('<meta name="viewport" content="width=device-width, initial-scale=1">',
                             '<meta name="viewport" content="width=device-width, initial-scale=1">\n' + head)
 
