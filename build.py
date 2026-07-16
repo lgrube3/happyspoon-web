@@ -13,6 +13,7 @@ SRC = os.path.join(ROOT, "_source", "bundle.html")
 SITE = "https://happyspoonapp.com"
 APP_STORE_URL = "https://apps.apple.com/us/app/happyspoon-easy-meal-planning/id6790193157"
 APP_STORE_ID = "6790193157"
+PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.taplovedesigns.happyspoon"
 TODAY = "2026-07-12"
 
 s = open(SRC).read()
@@ -136,20 +137,18 @@ template = re.sub(
     lambda m: make_mark(int(m.group(1)), m.group(2)), template,
 )
 
-# ── 5. links: legal real, store CTAs honest "coming soon" ────────────────────
+# ── 5. links: legal + store CTAs (both stores live) ─────────────────────────
 template = template.replace('<a href="#" style="color:#7A897F;">Privacy</a>', '<a href="/privacy" style="color:#7A897F;">Privacy</a>')
 template = template.replace('<a href="#" style="color:#7A897F;">Terms</a>', '<a href="/terms" style="color:#7A897F;">Terms</a>')
 template = template.replace('<a href="#" style="color:#7A897F;">Contact</a>', '<a href="mailto:hello@happyspoonapp.com" style="color:#7A897F;">Contact</a>')
-# iOS is live — App Store badges and the lime CTA link to the store.
-# Google Play is still pending: keep those badges as quiet non-links.
+# Both stores are live — every badge and the lime CTA link out.
 template = template.replace(
     '<a href="#" aria-label="Download on the App Store"',
     f'<a href="{APP_STORE_URL}" aria-label="Download on the App Store"',
 )
-template = re.sub(
-    r'<a href="#" (aria-label="Get it on Google Play") style="([^"]*)"(.*?)</a>',
-    r'<span \1 data-store-badge title="Coming soon" style="\2 opacity:.55; cursor:default;"\3</span>',
-    template, flags=re.S,
+template = template.replace(
+    '<a href="#" aria-label="Get it on Google Play"',
+    f'<a href="{PLAY_STORE_URL}" aria-label="Get it on Google Play"',
 )
 template = template.replace(
     '<a href="#" style="background:#B9EA6E; color:#0E3B31; font-weight:700; font-size:17px; padding:17px 34px; border-radius:14px;">Plan your first week</a>',
@@ -190,7 +189,7 @@ head = f"""<title>{TITLE}</title>
   .nav-cta {{ padding: 10px 14px !important; font-size: 14px !important; }}
 }}
 </style>
-<script type="application/ld+json">{{"@context":"https://schema.org","@graph":[{{"@type":"Organization","name":"HappySpoon","url":"{SITE}","logo":"{SITE}/icon.png","email":"hello@happyspoonapp.com"}},{{"@type":"SoftwareApplication","name":"HappySpoon","operatingSystem":"iOS, Android","applicationCategory":"LifestyleApplication","description":"{DESC}","installUrl":"{APP_STORE_URL}","offers":{{"@type":"Offer","price":"0","priceCurrency":"USD"}}}}]}}</script>"""
+<script type="application/ld+json">{{"@context":"https://schema.org","@graph":[{{"@type":"Organization","name":"HappySpoon","url":"{SITE}","logo":"{SITE}/icon.png","email":"hello@happyspoonapp.com"}},{{"@type":"SoftwareApplication","name":"HappySpoon","operatingSystem":"iOS, Android","applicationCategory":"LifestyleApplication","description":"{DESC}","installUrl":["{APP_STORE_URL}","{PLAY_STORE_URL}"],"offers":{{"@type":"Offer","price":"0","priceCurrency":"USD"}}}}]}}</script>"""
 template = template.replace('<meta name="viewport" content="width=device-width, initial-scale=1">',
                             '<meta name="viewport" content="width=device-width, initial-scale=1">\n' + head)
 
