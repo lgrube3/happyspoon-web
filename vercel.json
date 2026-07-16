@@ -37,6 +37,17 @@
       ],
       "destination": "https://happyspoonapp.com/$1",
       "permanent": true
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "happyspoon-landing.vercel.app"
+        }
+      ],
+      "destination": "https://happyspoonapp.com/$1",
+      "permanent": true
     }
   ]
 }
