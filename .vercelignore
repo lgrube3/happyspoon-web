@@ -1,3 +1,5 @@
 _source
 build.py
 README.md
+requirements.txt
+.venv
