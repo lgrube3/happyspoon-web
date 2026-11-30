@@ -1,15 +1,16 @@
 # HappySpoon — Landing Site
 
-Static marketing site + legal pages for happyspoonapp.com. No runtime JS, no
-build step at deploy time — everything in this folder deploys as-is.
+Static marketing site + legal pages for happyspoonapp.com. No build step at
+deploy time: `build.py` writes the finished site to `public/`, which is
+committed and is the only directory Vercel serves (`outputDirectory`).
 
 ## Layout
-- `index.html`, `privacy.html`, `terms.html`, `404.html` — the site
-  (cleanUrls: /privacy, /terms)
-- `fonts/` — self-hosted woff2, subsetted and content-hashed by the build,
-  served `immutable, max-age=1y` via vercel.json
-- `icon.png`, `og-image.png`, `robots.txt`, `sitemap.xml`
-- `_source/` — NOT deployed (.vercelignore): the original design-canvas bundle
+- `public/` — generated output, the whole deployed site:
+  `index.html`, `privacy.html`, `terms.html`, `404.html` (cleanUrls: /privacy,
+  /terms), `fonts/` (self-hosted woff2, subsetted and content-hashed, served
+  `immutable, max-age=1y` via vercel.json), `icon.png`, `og-image.png`,
+  `robots.txt`, `sitemap.xml`, the IndexNow key file
+- `_source/` — NOT deployed: the original design-canvas bundle
   (`bundle.html`) and the legal page bodies
 - `build.py` — regenerates every page and every font from `_source/`
 
