@@ -246,6 +246,7 @@ template = template.replace(
     '<a href="/pricing" style="color:#7A897F;">Pricing</a>'
     '<a href="/guides" style="color:#7A897F;">Guides</a>'
     '<a href="/meal-planning" style="color:#7A897F;">Meal planning help</a>'
+    '<a href="/press" style="color:#7A897F;">Press</a>'
     '<a href="/switch/mealime" style="color:#7A897F;">Mealime alternative</a>'
     '<a href="/switch/ollie" style="color:#7A897F;">Ollie alternative</a>'
     '<a href="/privacy" style="color:#7A897F;">Privacy</a>')
