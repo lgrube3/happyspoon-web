@@ -1,0 +1,173 @@
+{
+ "bans": [
+  {
+   "phrase": "no dairy",
+   "terms": [
+    "milk",
+    "cheese",
+    "butter",
+    "cream",
+    "yogurt",
+    "ghee",
+    "whey",
+    "casein",
+    "parmesan",
+    "mozzarella",
+    "cheddar",
+    "feta",
+    "ricotta",
+    "cotija",
+    "gouda",
+    "brie",
+    "goat cheese",
+    "cream cheese",
+    "sour cream",
+    "paneer",
+    "mascarpone"
+   ]
+  },
+  {
+   "phrase": "no milk",
+   "terms": [
+    "milk"
+   ]
+  },
+  {
+   "phrase": "no eggs",
+   "terms": [
+    "egg",
+    "eggs",
+    "mayonnaise",
+    "mayo",
+    "aioli"
+   ]
+  },
+  {
+   "phrase": "no fish",
+   "terms": [
+    "fish",
+    "salmon",
+    "cod",
+    "tuna",
+    "halibut",
+    "tilapia",
+    "trout",
+    "anchovy",
+    "anchovies",
+    "sardine",
+    "sardines",
+    "mackerel",
+    "herring",
+    "haddock",
+    "pollock",
+    "catfish",
+    "bass",
+    "sea bass",
+    "snapper",
+    "sole",
+    "flounder",
+    "mahi mahi",
+    "bonito",
+    "katsuobushi",
+    "dashi",
+    "nuoc mam",
+    "worcestershire",
+    "surimi"
+   ]
+  },
+  {
+   "phrase": "no shellfish",
+   "terms": [
+    "shrimp",
+    "prawn",
+    "prawns",
+    "crab",
+    "lobster",
+    "scallop",
+    "scallops",
+    "clam",
+    "clams",
+    "mussel",
+    "mussels",
+    "oyster",
+    "oysters"
+   ]
+  },
+  {
+   "phrase": "no nuts",
+   "terms": [
+    "almond",
+    "almonds",
+    "walnut",
+    "walnuts",
+    "pecan",
+    "pecans",
+    "cashew",
+    "cashews",
+    "pistachio",
+    "pistachios",
+    "hazelnut",
+    "hazelnuts",
+    "peanut",
+    "peanuts",
+    "nut",
+    "nuts"
+   ]
+  },
+  {
+   "phrase": "no tree nuts",
+   "terms": [
+    "tree nuts"
+   ]
+  },
+  {
+   "phrase": "no peanuts",
+   "terms": [
+    "peanut",
+    "peanuts"
+   ]
+  },
+  {
+   "phrase": "no soy",
+   "terms": [
+    "soy",
+    "tofu",
+    "tempeh",
+    "edamame",
+    "soy sauce",
+    "miso"
+   ]
+  },
+  {
+   "phrase": "no sesame",
+   "terms": [
+    "sesame"
+   ]
+  },
+  {
+   "phrase": "no gluten",
+   "terms": [
+    "wheat",
+    "flour",
+    "bread",
+    "pasta",
+    "couscous",
+    "orzo",
+    "barley",
+    "rye",
+    "crouton",
+    "croutons",
+    "panko",
+    "breadcrumbs",
+    "flour tortilla",
+    "flour tortillas"
+   ]
+  },
+  {
+   "phrase": "no wheat",
+   "terms": [
+    "wheat"
+   ]
+  }
+ ]
+}

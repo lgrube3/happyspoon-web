@@ -8,7 +8,7 @@ and to check it.
 A content file is Markdown with YAML front matter:
 
     ---
-    type: page            # page | switch | feature | guide | hub
+    type: page            # page | article | switch | feature | guide | hub
     title: "..."          # <title>, 60 chars max, unique
     description: "..."    # meta description, 70-155 chars, unique
     h1: "..."
@@ -39,7 +39,9 @@ CSS_SRC = os.path.join(ROOT, "assets_src", "css", "site.css")
 # Minimum visible words in the page body, by type. Thin pages are what the
 # 2025-26 Google updates removed; a page that cannot clear its floor is not
 # ready to publish.
-WORD_FLOOR = {"guide": 1200, "switch": 700, "feature": 600, "page": 250, "hub": 150}
+WORD_FLOOR = {"guide": 1200, "article": 700, "switch": 700, "feature": 600, "page": 250, "hub": 150}
+# Types that are dated, authored pieces (Article markup) rather than plain pages.
+ARTICLES = ("guide", "switch", "article")
 
 # Words that turn food guidance into a medical promise. A page that needs one
 # quotes its source instead and opts out per line with front matter
@@ -56,6 +58,23 @@ STRENGTH = {
 }
 PROFILES = os.path.join(ROOT, "data", "generated", "profiles")
 SOURCES = os.path.join(ROOT, "data", "sources")
+BANS = os.path.join(ROOT, "data", "generated", "bans.json")
+
+
+def _bans(phrases):
+    """Table of what the product's after-plan check looks for, per typed rule.
+    Read from the product snapshot, never retyped."""
+    known = {b["phrase"]: b["terms"] for b in json.load(open(BANS, encoding="utf-8"))["bans"]}
+    rows, problems = [], []
+    for ph in phrases:
+        if ph not in known:
+            problems.append(f'ban phrase "{ph}" is not in the product snapshot')
+            continue
+        terms = list(dict.fromkeys(known[ph]))
+        rows.append(f"<tr><td>{html.escape(ph, quote=False)}</td>"
+                    f'<td class="terms">{html.escape(", ".join(terms), quote=False)}</td></tr>')
+    return ('<table class="bans"><thead><tr><th>If you type</th><th>Words the check looks for</th></tr></thead>'
+            "<tbody>" + "".join(rows) + "</tbody></table>"), problems
 
 
 def _guide(meta, path):
@@ -205,6 +224,12 @@ def load():
                     body_html = body_html.replace(f"<p>{marker}</p>", block)
                 if "not medical advice" not in _text(body_html).lower():
                     guide_problems.append("no not-medical-advice note")
+            if meta.get("bans"):
+                block, guide_problems = _bans(meta["bans"])
+                deps.append(BANS)
+                if "<p>[[bans]]</p>" not in body_html:
+                    guide_problems.append("body is missing the [[bans]] marker")
+                body_html = body_html.replace("<p>[[bans]]</p>", block)
             pages.append({
                 **meta,
                 "slug": slug,
@@ -259,15 +284,15 @@ def render(pages, ctx):
         ld = {
             "@context": "https://schema.org",
             "@graph": [
-                {"@type": "Article" if p["type"] in ("guide", "switch") else "WebPage",
+                {"@type": "Article" if p["type"] in ARTICLES else "WebPage",
                  "@id": f'{ctx["SITE"]}{p["url"]}#page', "url": ctx["SITE"] + p["url"],
-                 **({"headline": p["h1"]} if p["type"] in ("guide", "switch") else {"name": p["title"]}),
+                 **({"headline": p["h1"]} if p["type"] in ARTICLES else {"name": p["title"]}),
                  "description": p["description"], "inLanguage": "en-US",
                  "dateModified": p["updated"],
                  **({"datePublished": str(p["published"])} if p.get("published") else {}),
                  "isPartOf": {"@id": ctx["SITE"] + "/#website"},
                  "publisher": {"@id": ctx["SITE"] + "/#org"},
-                 **({"author": {"@id": ctx["SITE"] + "/#org"}} if p["type"] in ("guide", "switch") else {})},
+                 **({"author": {"@id": ctx["SITE"] + "/#org"}} if p["type"] in ARTICLES else {})},
                 {"@type": "BreadcrumbList", "itemListElement": crumbs},
             ],
         }

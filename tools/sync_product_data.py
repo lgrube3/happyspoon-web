@@ -39,6 +39,19 @@ for (const [key, p] of Object.entries(PROFILE_RULES)) {
 }
 process.stdout.write(JSON.stringify(out));
 """
+# Food bans a household is likely to type, compiled by the same code that
+# checks a generated week. The site shows the resulting word lists as they are,
+# so a page can never promise a wider check than the product runs.
+BAN_PHRASES = ["no dairy", "no milk", "no eggs", "no fish", "no shellfish", "no nuts", "no tree nuts",
+               "no peanuts", "no soy", "no sesame", "no gluten", "no wheat"]
+BANS_JS = r"""
+const { compileConstraints } = require("./utils/ruleConstraints");
+const out = JSON.parse(process.argv[1]).map((phrase) => {
+  const c = compileConstraints([phrase], []).filter((x) => x.kind === "exclude");
+  return { phrase, terms: c.flatMap((x) => x.terms || []) };
+});
+process.stdout.write(JSON.stringify(out));
+"""
 APP_JS = r"""
 const m = await import(process.argv[1]);
 process.stdout.write(JSON.stringify(m.PROFILES.map(({ gradient, ...p }) => p)));
@@ -92,6 +105,16 @@ for card in app:
             continue
     open(path, "w", encoding="utf-8").write(new)
     print("wrote", os.path.relpath(path, ROOT))
+
+bans = json.loads(run(["node", "-e", BANS_JS, json.dumps(BAN_PHRASES)], SERVER))
+bans_path = os.path.join(ROOT, "data", "generated", "bans.json")
+bans_new = json.dumps({"bans": bans}, indent=1, ensure_ascii=False) + "\n"
+if not os.path.exists(bans_path) or open(bans_path, encoding="utf-8").read() != bans_new:
+    open(bans_path, "w", encoding="utf-8").write(bans_new)
+    print("wrote", os.path.relpath(bans_path, ROOT))
+for b in bans:
+    if not b["terms"]:
+        problems.append(f'"{b["phrase"]}" no longer compiles to a ban')
 
 for key in server:
     if key not in {c["key"] for c in app}:
