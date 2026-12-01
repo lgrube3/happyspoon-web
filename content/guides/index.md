@@ -23,8 +23,9 @@ Most apps do not show you what is inside a profile called "Mediterranean" or "He
 ## Published so far
 
 - [Mediterranean: 14 rules and the evidence behind each](/guides/mediterranean)
+- [Budget Stretcher: 12 rules and the evidence behind each](/guides/budget-stretcher)
 
-Eleven more are on the way, one at a time as their sources are re-checked: Budget Stretcher, Muscle Building, Busy Professional, Plant-Based Athlete, Longevity, Gut Health Reset, Elite Tennis Player, Heart Healthy, Balanced Family, New Parent and Expecting Mom.
+Ten more are on the way, one at a time as their sources are re-checked: Muscle Building, Busy Professional, Plant-Based Athlete, Longevity, Gut Health Reset, Elite Tennis Player, Heart Healthy, Balanced Family, New Parent and Expecting Mom.
 
 ## Good to know
 

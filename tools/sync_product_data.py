@@ -42,6 +42,17 @@ process.stdout.write(JSON.stringify(out));
 # Food bans a household is likely to type, compiled by the same code that
 # checks a generated week. The site shows the resulting word lists as they are,
 # so a page can never promise a wider check than the product runs.
+# "Checked in code" means a plan is tested against the rule after it is
+# written: a banned food, or a prep-time limit. Other things a rule compiles
+# to (switching off the long-cook warning, a cooking-style setting) change how
+# the planner is briefed but check nothing, so they do not earn the label.
+CHECK_KINDS = {"exclude", "maxPrep"}
+
+
+def _checked(constraints):
+    return any(c["kind"] in CHECK_KINDS for c in constraints)
+
+
 # Each ban the allergies page documents, with other phrasings that must switch
 # on the very same check. The tool fails if one of them stops matching.
 BAN_PHRASES = {
@@ -102,7 +113,7 @@ for card in app:
         "n": i,
         "text": r["text"],
         "sha": hashlib.sha256(r["text"].encode()).hexdigest()[:10],
-        "enforced": bool(r["constraints"]),
+        "enforced": _checked(r["constraints"]),
         "constraints": r["constraints"],
     } for i, r in enumerate(s["rules"], start=1)]
     doc = {"key": key, "name": card["name"], "tagline": card["tagline"], "presets": card["presets"],
@@ -144,5 +155,5 @@ if len(app) != 12:
 if problems:
     sys.exit("PRODUCT DATA PROBLEMS:\n  " + "\n  ".join(problems))
 total = sum(len(v["rules"]) for v in server.values())
-enforced = sum(1 for v in server.values() for r in v["rules"] if r["constraints"])
+enforced = sum(1 for v in server.values() for r in v["rules"] if _checked(r["constraints"]))
 print(f"12 profiles, {total} rules, {enforced} enforced in code | server {prov['server']} app {prov['app']}")

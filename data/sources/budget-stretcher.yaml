@@ -1,0 +1,134 @@
+# Every entry was opened and the cited claim checked against it on the
+# `verified` date. Add a source only after doing the same.
+ers-prices:
+  title: "Fruit and Vegetable Prices (average retail price per cup equivalent, 2023 data)"
+  publisher: "U.S. Department of Agriculture, Economic Research Service"
+  year: "read December 2026"
+  url: "https://www.ers.usda.gov/data-products/fruit-and-vegetable-prices"
+  verified: 2026-12-01
+bls-prices:
+  title: "Average Price Data, U.S. city average (dried beans shown; eggs, chicken, ground beef, strawberries, bananas and potatoes read from the same database)"
+  publisher: "U.S. Bureau of Labor Statistics"
+  year: "read December 2026"
+  url: "https://data.bls.gov/timeseries/APU0000714233"
+  verified: 2026-12-01
+fda-toxins:
+  title: "Natural Toxins in Food"
+  publisher: "U.S. Food and Drug Administration"
+  year: "read December 2026"
+  url: "https://www.fda.gov/food/chemical-contaminants-pesticides/natural-toxins-food"
+  verified: 2026-12-01
+myrdal-2014:
+  title: "Flavor-enhancing properties of mushrooms in meat-based dishes in which sodium has been reduced and meat has been partially substituted with mushrooms"
+  publisher: "Myrdal Miller et al., Journal of Food Science"
+  year: 2014
+  url: "https://pubmed.ncbi.nlm.nih.gov/25124478/"
+  verified: 2026-12-01
+guinard-2016:
+  title: "Consumer acceptance of dishes in which beef has been partially substituted with mushrooms and sodium has been reduced"
+  publisher: "Guinard et al., Appetite"
+  year: 2016
+  url: "https://pubmed.ncbi.nlm.nih.gov/27317972/"
+  verified: 2026-12-01
+mushroom-council:
+  title: "The Blend"
+  publisher: "Mushroom Council (the US mushroom growers' trade group)"
+  year: "read December 2026"
+  url: "https://www.mushroomcouncil.com/the-blend/"
+  verified: 2026-12-01
+menus-of-change:
+  title: "Principles of Healthy, Sustainable Menus"
+  publisher: "Menus of Change"
+  year: "read December 2026"
+  url: "https://www.menusofchange.org/principles-of-healthy-sustainable-menus"
+  verified: 2026-12-01
+oldways-med:
+  title: "Mediterranean Diet"
+  publisher: "Oldways"
+  year: "read December 2026"
+  url: "https://oldwayspt.org/traditional-diets/mediterranean-diet"
+  verified: 2026-12-01
+kristensen-2016:
+  title: "Meals based on vegetable protein sources (beans and peas) are more satiating than meals based on animal protein sources (veal and pork): a randomized cross-over meal test study"
+  publisher: "Kristensen et al., Food & Nutrition Research"
+  year: 2016
+  url: "https://pubmed.ncbi.nlm.nih.gov/27765144/"
+  verified: 2026-12-01
+fdc:
+  title: "FoodData Central (SR Legacy entries for eggs, lentils, black beans, canned sardines, canned pink salmon and canned light tuna)"
+  publisher: "U.S. Department of Agriculture, Agricultural Research Service"
+  year: "read December 2026"
+  url: "https://fdc.nal.usda.gov/"
+  verified: 2026-12-01
+walker-2022:
+  title: "Eggs as an affordable source of nutrients for adults and children living in food-insecure environments"
+  publisher: "Walker and Baum, Nutrition Reviews"
+  year: 2022
+  url: "https://pubmed.ncbi.nlm.nih.gov/34027973/"
+  verified: 2026-12-01
+fda-fish:
+  title: "Advice about Eating Fish"
+  publisher: "U.S. Food and Drug Administration"
+  year: "read December 2026"
+  url: "https://www.fda.gov/food/consumers/advice-about-eating-fish"
+  verified: 2026-12-01
+harvard-protein:
+  title: "Protein"
+  publisher: "The Nutrition Source, Harvard T.H. Chan School of Public Health"
+  year: "read December 2026"
+  url: "https://nutritionsource.hsph.harvard.edu/what-should-you-eat/protein/"
+  verified: 2026-12-01
+wang-2014:
+  title: "Effect of temperatures on the growth, toxin production, and heat resistance of Bacillus cereus in cooked rice"
+  publisher: "Wang, Ding and Oh, Foodborne Pathogens and Disease"
+  year: 2014
+  url: "https://pubmed.ncbi.nlm.nih.gov/24404779/"
+  verified: 2026-12-01
+bouzari-2015:
+  title: "Vitamin retention in eight fruits and vegetables: a comparison of refrigerated and frozen storage"
+  publisher: "Bouzari, Holstege and Barrett, Journal of Agricultural and Food Chemistry"
+  year: 2015
+  url: "https://pubmed.ncbi.nlm.nih.gov/25526594/"
+  verified: 2026-12-01
+efsa-2020:
+  title: "The public health risk posed by Listeria monocytogenes in frozen fruit and vegetables including herbs, blanched during processing"
+  publisher: "EFSA Panel on Biological Hazards, EFSA Journal"
+  year: 2020
+  url: "https://pubmed.ncbi.nlm.nih.gov/32874300/"
+  verified: 2026-12-01
+fda-chart:
+  title: "Refrigerator & Freezer Storage Chart"
+  publisher: "U.S. Food and Drug Administration"
+  year: 2018
+  url: "https://www.fda.gov/media/74435/download"
+  verified: 2026-12-01
+fda-handling:
+  title: "Safe Food Handling"
+  publisher: "U.S. Food and Drug Administration"
+  year: "read December 2026"
+  url: "https://www.fda.gov/food/buy-store-serve-safe-food/safe-food-handling"
+  verified: 2026-12-01
+epa-waste:
+  title: "Preventing Wasted Food At Home"
+  publisher: "U.S. Environmental Protection Agency"
+  year: "read December 2026"
+  url: "https://www.epa.gov/recycle/preventing-wasted-food-home"
+  verified: 2026-12-01
+darmon-2015:
+  title: "Contribution of food prices and diet cost to socioeconomic disparities in diet quality and health: a systematic review and analysis"
+  publisher: "Darmon and Drewnowski, Nutrition Reviews"
+  year: 2015
+  url: "https://pubmed.ncbi.nlm.nih.gov/26307238/"
+  verified: 2026-12-01
+burke-2017:
+  title: "'Stretching' Food and Being Creative: Caregiver Responses to Child Food Insecurity"
+  publisher: "Burke et al., Journal of Nutrition Education and Behavior"
+  year: 2017
+  url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5490252/"
+  verified: 2026-12-01
+ducrot-2017:
+  title: "Meal planning is associated with food variety, diet quality and body weight status in a large sample of French adults"
+  publisher: "Ducrot et al., International Journal of Behavioral Nutrition and Physical Activity"
+  year: 2017
+  url: "https://pubmed.ncbi.nlm.nih.gov/28153017/"
+  verified: 2026-12-01

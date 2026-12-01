@@ -117,7 +117,7 @@
    "n": 1,
    "text": "Dried beans and lentils anchor the week: pinto, black, and navy beans, brown lentils, chickpeas, and split peas land on the table most days, in soups, stews, rice plates, and tacos. A pound of dried beans cooks up to about six cups, which comes out near a quarter for a full cup of cooked beans and roughly half what the same beans cost in a can, and canned beans stay a perfectly good shortcut on a hard night, drained and rinsed. Dried beans get a hard rolling boil of at least ten minutes before they settle into a long low simmer, and dried kidney beans never start out in a slow cooker, which does not get hot enough to break down the toxin they carry raw.",
    "sha": "203a544322",
-   "enforced": true,
+   "enforced": false,
    "constraints": [
     {
      "kind": "prepRelaxed",
@@ -179,7 +179,7 @@
    "n": 9,
    "text": "One big pot at the weekend carries the front of the week: a pot of pintos, a split-pea soup, a dal, red beans and rice, or a chili stretched with beans and mushrooms, cooked in a single vessel and cooled fast in shallow containers rather than left out. Cooked food holds three to four days in the fridge, so the portions meant for the back half of the week go into the freezer the same day they are cooked, labeled and dated.",
    "sha": "c6f9a1b0f3",
-   "enforced": true,
+   "enforced": false,
    "constraints": [
     {
      "kind": "prepRelaxed",
@@ -211,7 +211,7 @@
   }
  ],
  "provenance": {
-  "server": "599dc96",
+  "server": "fd3550e",
   "app": "b55bd8d"
  }
 }

@@ -110,7 +110,7 @@
    "n": 2,
    "text": "Sunday dinner is a big pot on purpose — chili, curry, a stew, or a braise — sized to cover Monday's and Tuesday's dinners too, because these are the dishes that taste even better the day after they're cooked.",
    "sha": "73317aac74",
-   "enforced": true,
+   "enforced": false,
    "constraints": [
     {
      "kind": "prepRelaxed",
@@ -211,7 +211,7 @@
   }
  ],
  "provenance": {
-  "server": "599dc96",
+  "server": "fd3550e",
   "app": "b55bd8d"
  }
 }

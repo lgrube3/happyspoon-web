@@ -53,6 +53,8 @@ CLAIM_WORDS = ["prevents", "prevent", "cures", "cure", "reverses", "reverse", "t
 STRENGTH = {
     "trial": ("Randomized trial", "People were assigned a diet at random and followed. The strongest kind of evidence."),
     "guideline": ("Guidance or trial checklist", "Advice from a health body, or the checklist a trial used to score the diet."),
+    "data": ("Official data", "Government price, food-safety or food-composition figures, plus our own arithmetic where we say so."),
+    "experiment": ("Taste or lab test", "A controlled test of the food itself, such as a tasting panel. It does not measure health."),
     "cohort": ("Observational studies", "Shows that two things go together. It cannot show that one caused the other."),
     "tradition": ("Traditional practice", "How the food is traditionally cooked and eaten. No study behind it."),
     "practice": ("Our own rule", "A practical choice by the HappySpoon team. No study behind it."),
@@ -149,14 +151,18 @@ def _guide(meta, path):
             problems.append(f"rule {rule['n']} was reworded in the product (guide pins {g.get('sha')}, product is {rule['sha']}): re-read the evidence")
         if g.get("strength") not in STRENGTH:
             problems.append(f"rule {rule['n']}: unknown strength {g.get('strength')!r}")
-        cited = re.findall(r"\[@([a-z0-9-]+)\]", g.get("evidence", "") + g.get("unverified", ""))
-        if g.get("strength") in ("trial", "guideline", "cohort") and not cited:
+        cited = re.findall(r"\[@([a-z0-9-]+)\]", g.get("evidence", "") + g.get("unverified", "") + g.get("correction", ""))
+        if g.get("strength") in ("trial", "guideline", "cohort", "data", "experiment") and not cited:
             problems.append(f"rule {rule['n']}: {g['strength']} evidence with no source")
         if not g.get("short"):
             problems.append(f"rule {rule['n']} has no short summary line")
         label = STRENGTH.get(g.get("strength"), ("", ""))[0]
         code = '<span class="tag enforced">Checked in code</span>' if rule["enforced"] else ""
+        why = cite(g.get("evidence", ""))  # first, so sources number in reading order
         unv = f'<p class="unverified"><strong>Not re-checked:</strong> {cite(g["unverified"])}</p>' if g.get("unverified") else ""
+        # a source we opened disagrees with the rule: say so next to the rule
+        if g.get("correction"):
+            unv = f'<p class="unverified"><strong>Where the rule falls short:</strong> {cite(g["correction"])}</p>' + unv
         # Closed by default: the page scans as a list of one-line rules, and
         # the exact wording and evidence are one tap away (and still in the
         # markup for anything reading the page without opening them).
@@ -166,7 +172,7 @@ def _guide(meta, path):
             f'<span class="chips">{code}<span class="tag basis">{label}</span></span></span></summary>'
             f'<div class="more"><p class="label">Exact wording the planner gets</p>'
             f'<p class="rule">{html.escape(rule["text"], quote=False)}</p>'
-            f'<p class="label">Evidence</p><p class="why">{cite(g.get("evidence", ""))}</p>{unv}</div></details></li>'
+            f'<p class="label">Evidence</p><p class="why">{why}</p>{unv}</div></details></li>'
         )
     if len(by_n) != len(prof["rules"]):
         problems.append(f"{len(by_n)} evidence entries for {len(prof['rules'])} rules")
