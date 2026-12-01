@@ -1,0 +1,217 @@
+{
+ "key": "budgetStretcher",
+ "name": "Budget Stretcher",
+ "tagline": "Cheapest proteins, stretched meat, nothing wasted",
+ "presets": 12,
+ "info": {
+  "whoFor": "The grocery bill has to come down. Nobody wants to eat boring food to get there. So this cooks the thrifty way: beans and lentils at the center, meat stretched not starred, a whole chicken working more than one night.",
+  "callouts": [
+   {
+    "icon": "bolt",
+    "title": "Anchors dinner on cheap protein",
+    "caption": "Dried beans run near a quarter a cup, a fraction of beef."
+   },
+   {
+    "icon": "leaf",
+    "title": "Stretches the meat, doesn't buy more",
+    "caption": "Beans and mushrooms bulk out chili so half a pound feeds everyone."
+   },
+   {
+    "icon": "heart",
+    "title": "Keeps cheap from getting boring",
+    "caption": "One pot of beans becomes burritos, then soup, spices doing the rest."
+   }
+  ],
+  "whySelect": "Open the receipts. Dried beans and lentils buy more protein per dollar than anything else on a thrifty list, several times what the cheapest meat returns. And a family of four throws out almost three thousand dollars of food a year. So beans go at the center, meat gets stretched, frozen and canned earn their place, and the flavor budget goes to spices. Because what breaks cheap eating is boredom, not nutrition.",
+  "slots": [
+   {
+    "key": "snack",
+    "why": "Popcorn, fruit, and peanut butter get planned in, so the pricey single-serve packages stay off the list."
+   },
+   {
+    "key": "dessert",
+    "why": "Dessert uses what's already in the kitchen, the browning bananas and apples, so nothing gets thrown out."
+   }
+  ]
+ },
+ "maxComplexity": null,
+ "palette": {
+  "cuisines": [
+   "Southern and soul food (beans, greens, cornbread)",
+   "Cajun and Creole (red beans and rice, jambalaya)",
+   "Mexican home cooking (beans, rice, and salsa)",
+   "Indian home cooking (dals and simple curries)",
+   "Italian peasant cooking (minestrone, pasta e fagioli)",
+   "Church-supper and potluck cooking (casseroles and one-dish suppers)"
+  ],
+  "proteins": [
+   "dried beans (pinto, black, or navy)",
+   "brown or green lentils",
+   "split peas",
+   "chickpeas",
+   "eggs",
+   "whole chicken",
+   "bone-in chicken thighs and drumsticks",
+   "ground beef or ground turkey, stretched with beans",
+   "a little smoked sausage, bacon, or a ham hock (seasoning the pot, not the main)",
+   "canned light tuna, salmon, or sardines"
+  ],
+  "grains": [
+   "long-grain white rice",
+   "rolled oats",
+   "dried pasta (spaghetti, penne, macaroni)",
+   "potatoes (russet, Yukon, or sweet)",
+   "corn tortillas",
+   "cornmeal and grits",
+   "day-old bread"
+  ],
+  "vegetables": [
+   "cabbage",
+   "carrots",
+   "onions",
+   "celery",
+   "collard or turnip greens (fresh or frozen)",
+   "frozen peas",
+   "frozen corn",
+   "frozen spinach",
+   "canned tomatoes",
+   "winter squash"
+  ],
+  "flavors": [
+   "cumin and chili powder",
+   "smoked paprika",
+   "curry powder",
+   "yellow mustard and Worcestershire",
+   "bay leaf, thyme, and dried oregano",
+   "a splash of vinegar or hot sauce",
+   "onion, celery, and bell pepper cooked down as the base (the Cajun trinity or a sofrito)"
+  ],
+  "breakfast": [
+   "a big pot of oatmeal with brown sugar and whatever fruit is cheapest",
+   "cornmeal grits with an egg on top",
+   "refried-bean and egg breakfast tacos on corn tortillas",
+   "skillet potato and egg hash",
+   "banana or zucchini bread baked on the weekend"
+  ],
+  "lunch": [
+   "a thermos of split-pea soup with bread",
+   "rice-and-bean burritos wrapped ahead for the week",
+   "tuna and white-bean salad on crackers",
+   "a fried-egg sandwich with quick cabbage slaw",
+   "cabbage slaw with a hard-boiled egg and a wedge of cornbread"
+  ],
+  "dinner": [
+   "red beans and rice with a little smoked sausage",
+   "pasta e fagioli with a parmesan rind",
+   "shakshuka with crusty bread",
+   "chili stretched with pintos, lentils, and mushrooms",
+   "chicken and dumpling soup built on the bones",
+   "cabbage and potato skillet with fried eggs on top",
+   "chana masala with rice and a spoonful of yogurt"
+  ],
+  "extras": "Thrifty snacks and sweets made from what is already in the house: popcorn from bulk kernels, apple slices with peanut butter, banana bread from the bananas going brown, rice pudding, and cinnamon toast.",
+  "adventure": "familiar"
+ },
+ "rules": [
+  {
+   "n": 1,
+   "text": "Dried beans and lentils anchor the week: pinto, black, and navy beans, brown lentils, chickpeas, and split peas land on the table most days, in soups, stews, rice plates, and tacos. A pound of dried beans cooks up to about six cups, which comes out near a quarter for a full cup of cooked beans and roughly half what the same beans cost in a can, and canned beans stay a perfectly good shortcut on a hard night, drained and rinsed. Dried beans get a hard rolling boil of at least ten minutes before they settle into a long low simmer, and dried kidney beans never start out in a slow cooker, which does not get hot enough to break down the toxin they carry raw.",
+   "sha": "203a544322",
+   "enforced": true,
+   "constraints": [
+    {
+     "kind": "prepRelaxed",
+     "label": "slower cooking is the point here",
+     "minutes": null
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "text": "Meat stretches, it never stars. A quarter of the meat comes out of meatballs, meatloaf, and burgers, where the mix has to hold together, and half or more comes out of chili, tacos, sloppy joes, bolognese, and sauces, with beans, lentils, or finely chopped mushrooms going in and the mushrooms sauteed first so the mix browns instead of steaming. Mushrooms bring the flavor and beans bring the protein back, so the pan gets both. Steaks, chops, and roasts stay exactly as they are.",
+   "sha": "cc9afe0d27",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 3,
+   "text": "Meat also works as a flavoring rather than the center of the plate: a half pound of sausage, bacon, or pork shoulder seasons a whole pot of beans, a pan of greens, a stew, a stir-fry, or a skillet of fried rice for the entire table. Cutting the meat in a dish by half saves more money than a light blend does, and it needs no new ingredient at all.",
+   "sha": "ad619f1c63",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 4,
+   "text": "Eggs are dinner food, not just breakfast: shakshuka, a frittata loaded with whatever vegetables need using, egg fried rice, or a fried egg set on top of beans and rice or a potato hash. Eggs are one of the cheapest animal proteins on the shelf, and two of them turn a plate of cheap starch into a real meal.",
+   "sha": "415015d913",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 5,
+   "text": "Chickens come home whole, and best of all on sale, and one bird does more than one night's work: roast or braise it for the first dinner, pull the dark meat and the odds and ends into tacos, fried rice, or sandwiches later in the week, then simmer the bones into stock. The bones and the dark meat are the parts you already paid for. Bone-in thighs and drumsticks are the other bargain in the case, cheaper per pound of meat than a whole bird and far more forgiving to cook than breast.",
+   "sha": "d069ab9b9e",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 6,
+   "text": "Canned fish earns a place once or twice a week: canned light tuna, salmon, and sardines keep on the shelf, need no cooking, and carry the B12 and the long-chain omega-3s that beans and lentils simply do not have. Light tuna is both the cheaper tin and the lower-mercury one, so it is the one that repeats. They cost more per gram of protein than beans do, so they ride in the rotation rather than carrying it.",
+   "sha": "2a5160cb15",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 7,
+   "text": "Cheap starch carries the plate: rice, oats, pasta, potatoes, cornmeal, and corn tortillas, bought by the pound rather than the box. Beans plus a grain across the day covers the amino acids each one is short on, and they do not have to land in the same meal. Cooked rice is the one thing that does not sit around: cool it fast and use it the next day rather than letting it linger.",
+   "sha": "9df8ac682c",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 8,
+   "text": "Produce gets bought in whatever form is cheapest for the job. Anything that cooks down comes frozen or canned, corn, peas, spinach, and green beans, because fresh charges you for the trim and the water that cooks away. Broccoli and cauliflower go whichever way is cheaper the week you are shopping, because frozen is not reliably the bargain there. Canned tomatoes cost less than most fresh tomatoes for anything you are going to cook, and frozen vegetables get cooked rather than eaten straight from the bag. The fruit that swings hardest with the season, berries, grapes, stone fruit, corn, and squash, comes fresh while it is in and frozen or canned the rest of the year, while potatoes, carrots, onions, and cabbage are cheapest fresh and loose, and they, along with bananas and apples, hold roughly the same price all year and hold the line every single week.",
+   "sha": "f21341a532",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 9,
+   "text": "One big pot at the weekend carries the front of the week: a pot of pintos, a split-pea soup, a dal, red beans and rice, or a chili stretched with beans and mushrooms, cooked in a single vessel and cooled fast in shallow containers rather than left out. Cooked food holds three to four days in the fridge, so the portions meant for the back half of the week go into the freezer the same day they are cooked, labeled and dated.",
+   "sha": "c6f9a1b0f3",
+   "enforced": true,
+   "constraints": [
+    {
+     "kind": "prepRelaxed",
+     "label": "slower cooking is the point here",
+     "minutes": null
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "text": "Food that comes back to the table comes back as a different dish: a pot of beans becomes burritos, then soup; a chili becomes the topping for baked potatoes; roasted vegetables become a frittata; yesterday's rice becomes fried rice. Same pot, different dinner, so nobody feels like they are eating the same plate twice.",
+   "sha": "62764d4304",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 11,
+   "text": "Nothing you paid for gets thrown out. Groceries get put away to last, potatoes and onions cool and dark outside the fridge but never in the same bin, because onions make potatoes sprout, garlic dry and open to the air, greens and carrots in the crisper drawer, and berries left unwashed until the moment you eat them. Vegetable trimmings, onion tops, herb stems, parmesan rinds, and poultry bones go into a bag in the freezer and turn into stock, and stale bread becomes croutons, breadcrumbs, or a bread soup. Homemade stock keeps only a day or two in the fridge, much shorter than other cooked food, so whatever is not used right away gets frozen.",
+   "sha": "0460fd4c0b",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 12,
+   "text": "A small spice shelf does the work money cannot: cumin, chili powder, smoked paprika, curry powder, garam masala, oregano, bay leaves, and a bottle of vinegar or hot sauce. They cost something up front and then flavor months of cheap ingredients, which is the whole reason a week built on beans, rice, and eggs never has to taste like the same dinner over and over.",
+   "sha": "c0f6667cf8",
+   "enforced": false,
+   "constraints": []
+  }
+ ],
+ "provenance": {
+  "server": "599dc96",
+  "app": "b55bd8d"
+ }
+}

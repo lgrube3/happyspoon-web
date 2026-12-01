@@ -1,0 +1,193 @@
+{
+ "key": "newParent",
+ "name": "New Parent",
+ "tagline": "One-handed meals, freezer stash, 15-min dinners",
+ "presets": 11,
+ "info": {
+  "whoFor": "Newborn time runs the house now. Other kids included. You need meals you can eat one-handed or set down and come back to, dinner that's honestly 15 minutes, and a freezer stash for the nights that fall apart.",
+  "callouts": [
+   {
+    "icon": "clock",
+    "title": "Gets dinner done in 15 honest minutes",
+    "caption": "Prep and cooking counted together, one pan, one thing to chop."
+   },
+   {
+    "icon": "bolt",
+    "title": "Keeps a freezer stash that refills",
+    "caption": "Single portions out, single portions back, every fresh pot cooks a double."
+   },
+   {
+    "icon": "heart",
+    "title": "Plans for the 3 am you",
+    "caption": "One-handed meals and a snack basket parked where the baby feeds."
+   }
+  ],
+  "whySelect": "We'll be honest about the newborn months. One sleep study clocked a parent's longest stretch at about three hours, and a trial found lactation cookies did no more than a plain cookie. So the plan follows how it really runs: meals that survive being set down, dinners honestly 15 minutes, a freezer stash that refills, snacks where the baby feeds. Milk supply belongs with your care team. Our job is making sure you eat.",
+  "slots": [
+   {
+    "key": "snack",
+    "why": "Feeding-chair snacks get planned like meals, the pattern that beat three formal plates in postpartum research."
+   },
+   {
+    "key": "kidslunch",
+    "why": "Big-sibling lunchboxes stay on autopilot while the newborn takes everyone's attention."
+   }
+  ]
+ },
+ "maxComplexity": "simple",
+ "palette": {
+  "cuisines": [
+   "Tex-Mex",
+   "Italian-American",
+   "classic American diner",
+   "Asian-inspired (stir-fries and noodle bowls)",
+   "Southern comfort",
+   "deli and sandwich shop"
+  ],
+  "proteins": [
+   "eggs",
+   "rotisserie-style chicken",
+   "ground turkey",
+   "ground beef",
+   "canned tuna",
+   "canned salmon or sardines",
+   "black beans",
+   "chicken sausage",
+   "shrimp"
+  ],
+  "grains": [
+   "corn or flour tortillas",
+   "jasmine or basmati rice",
+   "whole-wheat or chickpea pasta",
+   "potatoes (Yukon, russet, or sweet)",
+   "rice noodles",
+   "pita or naan"
+  ],
+  "vegetables": [
+   "bell peppers",
+   "spinach",
+   "green beans",
+   "broccoli",
+   "sweet potatoes",
+   "tomatoes"
+  ],
+  "flavors": [
+   "pesto",
+   "smoked paprika",
+   "chili-lime (Tajín-style)",
+   "Italian seasoning",
+   "chipotle in adobo",
+   "a handful of fresh cilantro, dill, mint, or basil"
+  ],
+  "breakfast": [
+   "breakfast burritos or tacos",
+   "egg muffin cups or a frittata",
+   "overnight oats (interesting flavors)",
+   "cottage cheese bowls",
+   "protein smoothies with fruit and nut butter"
+  ],
+  "lunch": [
+   "tuna and white-bean plate",
+   "sturdy grain salad",
+   "black bean quesadillas",
+   "big rice bowl with chicken and vegetables"
+  ],
+  "dinner": [
+   "black bean quesadillas",
+   "one-pan sausage and peppers",
+   "shrimp stir-fry with rice",
+   "assembly plate with hummus, cheese, and raw veg"
+  ],
+  "extras": "grab-and-go snacks like nuts, oat energy balls, hard-boiled eggs, apple with nut butter, or cheese and crackers",
+  "adventure": "familiar"
+ },
+ "rules": [
+  {
+   "n": 1,
+   "text": "Breakfast is one-handed by design and survives being set down: freezer breakfast burritos, muffin-tin egg cups, frittata wedges, overnight oats in jars, and protein muffins, each ready with a 90-second reheat or good at room temperature.",
+   "sha": "d5ce4b18e1",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 2,
+   "text": "Lunch gets built in the morning and stationed within reach: quartered sandwiches, sturdy grain salads, frittata wedges, tuna and white-bean plates, food that is safe at room temperature by composition, because meals here get set down mid-bite and finished an hour later.",
+   "sha": "cd0976ce49",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 3,
+   "text": "Dinner lands in under 15 minutes of honest hands-on time, prep and cooking counted together: ground meat, eggs, canned fish, or rotisserie chicken, frozen or pre-cut vegetables, sauce from a jar, one pan, and at most one ingredient that needs a knife.",
+   "sha": "07e79852d9",
+   "enforced": true,
+   "constraints": [
+    {
+     "kind": "maxPrep",
+     "label": "15-min dinners",
+     "minutes": 15
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "text": "The freezer holds a standing stash of single-portion dinners in 16-ounce servings: soups, stews, chili, curries, shredded slow-cooked meats, wrapped burritos, labeled and used inside a two-to-three-month quality window, and every fresh pot cooks a double so the stash refills as fast as it drains.",
+   "sha": "05f95c2d7e",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 5,
+   "text": "Evenings belong to the baby, since fussing peaks between 5 pm and midnight in the early months, so dinner gets decided by noon: a stash portion moved to the fridge in the morning, or an assembly plate staged and ready, and 6 pm asks nothing of anyone.",
+   "sha": "36fb45ae86",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 6,
+   "text": "The roughest nights end in an assembly dinner and that counts: one protein, one fruit or vegetable, one whole grain, one fat, from pre-cooked meatballs, cheese and crackers, hummus with raw veg, tinned fish, or hard-boiled eggs, on a plate in five minutes with zero cooking.",
+   "sha": "41b8a10719",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 7,
+   "text": "A snack basket and a big straw-lid water bottle live wherever the baby gets fed, day feeds and night feeds both: nuts, oat energy balls, hard-boiled eggs, apple with nut butter, popcorn, restocked on the weekly shop, because small frequent bites are the plan here, plus a glass of water at every feed, drinking to thirst rather than counting ounces.",
+   "sha": "39973a2df2",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 8,
+   "text": "A nursing parent's plate adds rather than restricts, following official guidance: roughly 330 to 500 extra calories a day, eggs most mornings since two cover over half the day's choline, iron-rich beef, lentils, and spinach for recovery, and 8 to 12 ounces a week of lower-mercury fish like salmon and sardines, with coffee kept under about 300 milligrams a day.",
+   "sha": "cb01df0cef",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 9,
+   "text": "Oatmeal, lactation cookies, and the rest of the supply folklore get planned as what the evidence shows they are, nourishing comfort snacks and nothing more: milk supply runs on frequent, effective feeding, so genuine supply concerns go to an IBCLC or the care team, not the kitchen.",
+   "sha": "c20b7d8f3f",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 10,
+   "text": "One dinner feeds the whole table, older kids included: the base cooks mild with heat and bold toppings added at the plate, and any stash or assembly meal scales to big-sibling portions instead of a second recipe.",
+   "sha": "3320ec6b0f",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 11,
+   "text": "Any adult in the house can put dinner on the table: every stash portion is labeled with dish and date, the assembly-plate formula lives taped inside a cupboard door, offered help gets pointed straight at restocking the stash, and a healthy stash holds eight to ten portions.",
+   "sha": "4d4444718a",
+   "enforced": false,
+   "constraints": []
+  }
+ ],
+ "provenance": {
+  "server": "599dc96",
+  "app": "b55bd8d"
+ }
+}

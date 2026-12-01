@@ -1,0 +1,204 @@
+{
+ "key": "mediterranean",
+ "name": "Mediterranean",
+ "tagline": "Olive oil first, fish twice a week, whole grains",
+ "presets": 14,
+ "info": {
+  "whoFor": "Forget the pasta-bar version. This plan eats the way the Mediterranean coast actually does, for families who want the real thing. Olive oil does the cooking, fish and beans share the week, and dinner is something everyone sits down to together.",
+  "callouts": [
+   {
+    "icon": "leaf",
+    "title": "Cooks with olive oil first",
+    "caption": "About four tablespoons a day, the dose the landmark trial tested"
+   },
+   {
+    "icon": "heart",
+    "title": "Serves fish twice a week",
+    "caption": "Small low-mercury catch, with canned sardines counting fully"
+   },
+   {
+    "icon": "clock",
+    "title": "Slows dinner back down",
+    "caption": "The shared table is the tradition UNESCO put on its heritage list"
+   }
+  ],
+  "whySelect": "The real Mediterranean diet has a paper trail. It runs from a 1948 survey of Crete to a Spanish trial that mailed families a liter of olive oil a week, and the pattern that keeps showing up is a simple one. Olive oil first in every pan. Fish and beans sharing the week, vegetables cooked like they're the point, and fruit to close out dinner."
+ },
+ "maxComplexity": null,
+ "palette": {
+  "cuisines": [
+   "Greek",
+   "Mediterranean",
+   "Tuscan",
+   "coastal seafood",
+   "Levantine",
+   "Southern Italian"
+  ],
+  "proteins": [
+   "salmon",
+   "canned salmon or sardines",
+   "cod or another mild white fish",
+   "shrimp",
+   "chickpeas",
+   "white beans (cannellini or navy)",
+   "lentils",
+   "chicken thighs",
+   "eggs",
+   "feta or fresh ricotta"
+  ],
+  "grains": [
+   "farro",
+   "pearled barley",
+   "bulgur",
+   "couscous (regular or pearl)",
+   "orzo",
+   "brown rice",
+   "pita or naan"
+  ],
+  "vegetables": [
+   "eggplant",
+   "zucchini",
+   "spinach",
+   "swiss chard",
+   "green beans",
+   "tomatoes",
+   "fennel",
+   "artichokes"
+  ],
+  "flavors": [
+   "za'atar",
+   "harissa",
+   "preserved lemon",
+   "sumac",
+   "herbes de Provence",
+   "pesto",
+   "tahini",
+   "capers",
+   "a handful of fresh cilantro, dill, mint, or basil"
+  ],
+  "breakfast": [
+   "yogurt parfaits with granola and fruit",
+   "veggie-and-cheese omelets or scrambles",
+   "hearty avocado toast with eggs",
+   "savory grain bowls (oatmeal or quinoa) with an egg"
+  ],
+  "lunch": [
+   "big Greek salad with chickpeas",
+   "farro and greens grain bowl",
+   "lentil soup with bread",
+   "tuna and white-bean plate"
+  ],
+  "dinner": [
+   "braised vegetables in olive oil and tomato (lathera-style)",
+   "sheet-pan fish with lemon and herbs",
+   "chickpea and tomato stew",
+   "roasted vegetable and feta bake"
+  ],
+  "extras": "olives, olive-oil-toasted nuts, fresh fruit, and yogurt-based dips like tzatziki or hummus",
+  "adventure": "open"
+ },
+ "rules": [
+  {
+   "n": 1,
+   "text": "Extra-virgin olive oil is the first thing in the pan and the last thing on the plate: about four tablespoons per adult a day across cooking, dressing, and finishing, the dose the big Spanish trial supplied by the liter, standing in wherever butter or other oils would have gone.",
+   "sha": "37968debfe",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 2,
+   "text": "Sofrito opens the cooking at least twice a week: onion, garlic, and grated tomato simmered gently in olive oil until sweet, starting the week's soups, beans, and sauces, while oregano, lemon, and a heavy hand of herbs do the seasoning work the salt shaker usually gets.",
+   "sha": "8d7a6ffab7",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 3,
+   "text": "Fish and seafood land on the table at least twice a week, three times when the week allows: small low-mercury fish first, like sardines, anchovies, salmon, and trout, with the canned kind counting the same as fresh, and shrimp or mussels welcome in the rotation.",
+   "sha": "3c5e64575c",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 4,
+   "text": "Beans carry at least three dinners a week, Mediterranean style and often as the main course: lentil soup finished with olive oil, chickpea and tomato stew, white beans alongside garlicky greens, or a big chickpea salad, the cheap everyday protein this pattern was built on.",
+   "sha": "888e838f78",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 5,
+   "text": "Vegetables come at least twice a day, and a few dinners a week make the vegetable the whole point, cooked the way Greek lathera dishes do: green beans, eggplant, or zucchini stewed soft in olive oil and tomato, and dark greens like spinach, chard, and kale wilted and finished with lemon, the Greek horta habit.",
+   "sha": "bb74d25b5d",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 6,
+   "text": "Grains stay whole and old-fashioned, on the plate at two of the day's three meals: barley, the grain old Crete leaned on, plus bulgur, farro, brown rice, and real whole-grain bread, with refined white bread kept for what tradition used it for, feast days rather than the daily default.",
+   "sha": "414e06db9a",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 7,
+   "text": "Fruit shows up about three times a day and owns dessert: orange slices, melon, grapes, or figs after dinner most nights, store-bought sweets and pastries held to fewer than three appearances a week, and the occasional homemade bake treated as the exception it always was.",
+   "sha": "14e88f55d8",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 8,
+   "text": "Dairy runs fermented and modest: thick plain yogurt with honey and walnuts at breakfast, feta crumbled over salads and vegetables as a seasoning rather than a slab, real cheese in small portions, while butter, cream, and sweetened yogurts stay occasional.",
+   "sha": "be54bb3b39",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 9,
+   "text": "A 30-gram handful of nuts belongs in most days of the week, and at least three: walnuts, almonds, and hazelnuts, the exact mix the Spanish trial handed out, eaten plain, scattered over yogurt and salads, or pounded into a sauce for fish and vegetables.",
+   "sha": "c1f7c83b92",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 10,
+   "text": "Meat keeps its traditional place at the edge of the plate: poultry once or twice a week, eggs a couple of nights as the quick dinner, and red meat as an occasion, a few small servings a month that flavor a stew or top a weekend roast, with cured meats like salami counted inside that same monthly budget.",
+   "sha": "4a8b2f3c8e",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 11,
+   "text": "At least three dinners a week happen together at the table, seated, screens away, and unhurried for a good twenty minutes, with water in the glasses: the shared meal is the piece of this tradition UNESCO actually inscribed, and it matters as much as what is on the plates.",
+   "sha": "0550a5ba6b",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 12,
+   "text": "New foods play the long game: one new vegetable at a time, served next to two things the kids already love, offered again and again since acceptance can take eight to ten tries, with hummus, tzatziki, and yogurt dips standing by, because a dip turns a suspicious vegetable into a snack.",
+   "sha": "7f274e3e6e",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 13,
+   "text": "Pasta behaves the way the Mediterranean serves it: about a cup cooked per person as a side or first course, bulked out with vegetables, beans, or flaked fish, and sauced with olive oil and tomato instead of drowned in cream, so the noodles share the plate rather than fill it.",
+   "sha": "ae52e90460",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 14,
+   "text": "The pantry keeps the pattern affordable, and frozen and canned count fully: frozen spinach, peas, and green beans, canned tomatoes, chickpeas, white beans, sardines, and tuna, plus a jar of olives, because the original Mediterranean diet was a thrifty one and a tight grocery week still cooks it.",
+   "sha": "0f8ce8d1ee",
+   "enforced": false,
+   "constraints": []
+  }
+ ],
+ "provenance": {
+  "server": "599dc96",
+  "app": "b55bd8d"
+ }
+}

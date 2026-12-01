@@ -1,0 +1,220 @@
+{
+ "key": "longevity",
+ "name": "Longevity",
+ "tagline": "Plant-forward, omega-3s, early time-restricted eating",
+ "presets": 16,
+ "info": {
+  "whoFor": "You want to eat for a long, healthy life, with kids and grandparents sharing one table. This plan's built from the everyday cooking of the world's longest-lived communities. Sized for real weeknights, not a lab.",
+  "callouts": [
+   {
+    "icon": "leaf",
+    "title": "Builds the plate on beans",
+    "caption": "The most consistent food in long-lived diets"
+   },
+   {
+    "icon": "heart",
+    "title": "Gets omega-3s from food, not pills",
+    "caption": "Oily fish twice a week, plus a daily handful of nuts"
+   },
+   {
+    "icon": "clock",
+    "title": "Ends the day early and light",
+    "caption": "Dinner well before bed, then a 12-hour overnight break"
+   }
+  ],
+  "whySelect": "This is how the world's longest-lived communities actually eat. The research runs deep. One finding kept surfacing: when scientists followed elders across three continents, beans were the only food that predicted longer life in every culture. So we built the week around that thread. Beans and greens most days, oily fish and good olive oil through the week, and dinners that finish early and light."
+ },
+ "maxComplexity": null,
+ "palette": {
+  "cuisines": [
+   "Mediterranean",
+   "Greek",
+   "Californian fresh",
+   "Tuscan",
+   "coastal seafood",
+   "hearty soups and stews"
+  ],
+  "proteins": [
+   "lentils",
+   "chickpeas",
+   "black beans",
+   "white beans (cannellini or navy)",
+   "tofu",
+   "tempeh",
+   "salmon",
+   "canned salmon or sardines",
+   "eggs"
+  ],
+  "grains": [
+   "pearled barley",
+   "farro",
+   "brown rice",
+   "quinoa",
+   "bulgur",
+   "freekeh"
+  ],
+  "vegetables": [
+   "kale",
+   "swiss chard",
+   "spinach",
+   "sweet potatoes",
+   "butternut squash",
+   "cabbage",
+   "mushrooms",
+   "broccoli"
+  ],
+  "flavors": [
+   "a handful of fresh cilantro, dill, mint, or basil",
+   "white or yellow miso",
+   "tahini",
+   "za'atar",
+   "smoked paprika",
+   "harissa",
+   "gremolata"
+  ],
+  "breakfast": [
+   "overnight oats (interesting flavors)",
+   "savory grain bowls (oatmeal or quinoa) with an egg",
+   "yogurt parfaits with granola and fruit",
+   "veggie-and-cheese omelets or scrambles"
+  ],
+  "lunch": [
+   "bean and grain power bowl",
+   "lentil soup with bread",
+   "chickpea and greens salad",
+   "big Mediterranean salad with white beans"
+  ],
+  "dinner": [
+   "white-bean and tomato stew",
+   "lentil and vegetable stew over barley",
+   "tofu and vegetable stir-fry",
+   "roasted-vegetable and farro bake"
+  ],
+  "extras": "fresh fruit, a small handful of nuts, and a fermented side like sauerkraut or plain yogurt",
+  "adventure": "familiar"
+ },
+ "rules": [
+  {
+   "n": 1,
+   "text": "Beans anchor the week: lentils, chickpeas, black beans, or tofu land on the table every day, about half a cup to a cup per adult, in soups, stews, salads, and bowls.",
+   "sha": "bf813c09a3",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 2,
+   "text": "Most dinners put plants at the center of the plate — a bean stew, a lentil curry, a tofu stir-fry, or a vegetable and grain bake — with meat in the supporting role, not the lead.",
+   "sha": "76ad7853b5",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 3,
+   "text": "Oily fish twice a week — salmon, sardines, trout, or mackerel — baked, roasted, or flaked into pasta; the omega-3s come from the plate, not a capsule.",
+   "sha": "f8d8d337d7",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 4,
+   "text": "A small handful of nuts belongs in every day of the plan, about 30 grams: walnuts most often for their plant omega-3s, plus almonds or pistachios over oatmeal, salads, and snack plates.",
+   "sha": "86ba67cd73",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 5,
+   "text": "Extra-virgin olive oil is the house fat, used generously — cook with it, dress salads and vegetables with it, and let it replace butter and margarine across the week.",
+   "sha": "1ee7aac367",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 6,
+   "text": "Vegetables cover half the plate at lunch and dinner, and a leafy green shows up daily: spinach, kale, chard, arugula, or a big dressed salad.",
+   "sha": "a66d6f986a",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 7,
+   "text": "Whole grains carry the carbs, about three servings a day: oats or muesli at breakfast, then barley, farro, brown rice, quinoa, or proper whole-grain bread later in the day.",
+   "sha": "a60d99c0fe",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 8,
+   "text": "Fruit is the house dessert, and berries make the week at least twice: blueberries, strawberries, or whatever looks best, over oatmeal, in yogurt, or straight from the bowl.",
+   "sha": "5e8404c6bf",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 9,
+   "text": "Something fermented lands every day: yogurt or kefir at breakfast, miso in a soup, or a spoonful of kimchi or sauerkraut alongside dinner.",
+   "sha": "e85f98635a",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 10,
+   "text": "No processed meat: bacon, hot dogs, salami, and deli slices stay off the menu — build sandwiches on tuna, hummus, egg, or roast chicken instead.",
+   "sha": "d0a0d49cd6",
+   "enforced": true,
+   "constraints": [
+    {
+     "kind": "exclude",
+     "label": "processed meat",
+     "minutes": null
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "text": "Red meat is the occasional plate, a couple of small servings a week at most, with beans, fish, or poultry covering the other nights.",
+   "sha": "c12faaf8f7",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 12,
+   "text": "Dinner lands early and light, finished a good 2-3 hours before bed so the overnight break runs 12 hours or more — the day runs front-loaded, with a real breakfast, lunch as the main meal when the schedule allows, and the smallest plate at night.",
+   "sha": "70b4c4317e",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 13,
+   "text": "Grown-up portions follow hara hachi bu, the Okinawan habit of stopping at about 80 percent full: modest plates, eaten slowly, with seconds waiting ten minutes — kids serve to their own appetite.",
+   "sha": "04d340b360",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 14,
+   "text": "Flavor leans on herbs, spices, garlic, and lemon before the salt shaker: keeping salt modest is one habit every long-lived kitchen shares, and rosemary, oregano, and turmeric do the heavy seasoning.",
+   "sha": "b2f39e104b",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 15,
+   "text": "Kids and grown-ups still get real protein at every meal — beans and lentils do the daily work, eggs, yogurt, fish, and poultry rotate through — and anyone over 65 at the table gets the most generous protein portions.",
+   "sha": "13ddef55c6",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 16,
+   "text": "Water and unsweetened tea are the house drinks: soda and sugary drinks stay off the weekly list, and coffee stays a morning habit.",
+   "sha": "39c63a5028",
+   "enforced": false,
+   "constraints": []
+  }
+ ],
+ "provenance": {
+  "server": "599dc96",
+  "app": "b55bd8d"
+ }
+}

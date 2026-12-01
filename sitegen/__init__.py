@@ -46,6 +46,88 @@ WORD_FLOOR = {"guide": 1200, "switch": 700, "feature": 600, "page": 250, "hub": 
 # `allow_claims: [word]`.
 CLAIM_WORDS = ["prevents", "prevent", "cures", "cure", "reverses", "reverse", "treats", "heals"]
 
+STRENGTH = {
+    "trial": "Randomized trial",
+    "guideline": "Official guidance or the trial's own checklist",
+    "cohort": "Observational studies",
+    "tradition": "Traditional practice",
+    "practice": "Our own practical rule",
+}
+PROFILES = os.path.join(ROOT, "data", "generated", "profiles")
+SOURCES = os.path.join(ROOT, "data", "sources")
+
+
+def _guide(meta, path):
+    """Build the rules and sources blocks for a profile guide, and collect
+    everything that makes it unpublishable. Rule text comes only from the
+    product snapshot (tools/sync_product_data.py); the guide supplies the
+    evidence, and pins each rule's hash so a reworded rule cannot keep an
+    explanation written for the old wording."""
+    problems, files = [], []
+    prof_path = os.path.join(PROFILES, meta["profile"] + ".json")
+    src_path = os.path.join(SOURCES, meta["sources_file"])
+    prof = json.load(open(prof_path, encoding="utf-8"))
+    sources = yaml.safe_load(open(src_path, encoding="utf-8"))
+    files += [prof_path, src_path]
+    order = []  # source ids in order of first citation
+
+    def cite(text):
+        def one(m):
+            sid = m.group(1)
+            if sid not in sources:
+                problems.append(f"cites unknown source '{sid}'")
+                return ""
+            if sid not in order:
+                order.append(sid)
+            n = order.index(sid) + 1
+            return f'<sup><a href="#src-{n}" aria-label="Source {n}">{n}</a></sup>'
+        return re.sub(r"\s*\[@([a-z0-9-]+)\]", one, html.escape(text, quote=False))
+
+    by_n = {r["n"]: r for r in meta.get("rules") or []}
+    items = []
+    for rule in prof["rules"]:
+        g = by_n.get(rule["n"])
+        if not g:
+            problems.append(f"rule {rule['n']} has no evidence entry")
+            continue
+        if g.get("sha") != rule["sha"]:
+            problems.append(f"rule {rule['n']} was reworded in the product (guide pins {g.get('sha')}, product is {rule['sha']}): re-read the evidence")
+        if g.get("strength") not in STRENGTH:
+            problems.append(f"rule {rule['n']}: unknown strength {g.get('strength')!r}")
+        cited = re.findall(r"\[@([a-z0-9-]+)\]", g.get("evidence", "") + g.get("unverified", ""))
+        if g.get("strength") in ("trial", "guideline", "cohort") and not cited:
+            problems.append(f"rule {rule['n']}: {g['strength']} evidence with no source")
+        tag = ("Checked in code", "enforced") if rule["enforced"] else ("Guidance to the planner", "guidance")
+        unv = f'<p class="unverified"><strong>Not re-checked:</strong> {cite(g["unverified"])}</p>' if g.get("unverified") else ""
+        items.append(
+            f'<li id="rule-{rule["n"]}"><p class="rule">{html.escape(rule["text"], quote=False)}</p>'
+            f'<p class="tags"><span class="tag {tag[1]}">{tag[0]}</span>'
+            f'<span class="tag basis">{STRENGTH.get(g.get("strength"), "")}</span></p>'
+            f'<p class="why">{cite(g.get("evidence", ""))}</p>{unv}</li>'
+        )
+    if len(by_n) != len(prof["rules"]):
+        problems.append(f"{len(by_n)} evidence entries for {len(prof['rules'])} rules")
+    claims = "".join(f"<li>{cite(c)}</li>" for c in meta.get("claims_we_do_not_make") or [])
+    src_items = []
+    for i, sid in enumerate(order, start=1):
+        src = sources[sid]
+        for field in ("title", "publisher", "year", "url", "verified"):
+            if not src.get(field):
+                problems.append(f"source '{sid}' is missing {field}")
+        src_items.append(
+            f'<li id="src-{i}"><a href="{html.escape(str(src.get("url", "")))}" rel="noopener">{html.escape(str(src.get("title", "")))}</a>. '
+            f'{html.escape(str(src.get("publisher", "")))}, {html.escape(str(src.get("year", "")))}.</li>'
+        )
+    unused = [k for k in sources if k not in order]
+    if unused:
+        problems.append("sources never cited: " + ", ".join(unused))
+    return {
+        "[[rules]]": '<ol class="rules">' + "".join(items) + "</ol>",
+        "[[claims]]": '<ul class="claims">' + claims + "</ul>",
+        "[[sources]]": '<ol class="sources">' + "".join(src_items) + "</ol>",
+    }, problems, files, prof
+
+
 FRONT = re.compile(r"\A---\n(.*?)\n---\n(.*)\Z", re.S)
 _md = MarkdownIt("commonmark", {"html": False, "typographer": False}).enable("table")
 
@@ -85,13 +167,26 @@ def load():
             if slug.endswith("/index"):
                 slug = slug[: -len("/index")]
             body_html = _md.render(m.group(2))
+            guide_problems, deps = [], [path]
+            if meta.get("profile"):
+                blocks, guide_problems, files, prof = _guide(meta, path)
+                deps += files
+                for marker, block in blocks.items():
+                    if f"<p>{marker}</p>" not in body_html:
+                        guide_problems.append(f"body is missing the {marker} marker")
+                    body_html = body_html.replace(f"<p>{marker}</p>", block)
+                if "not medical advice" not in _text(body_html).lower():
+                    guide_problems.append("no not-medical-advice note")
             pages.append({
                 **meta,
                 "slug": slug,
                 "url": "/" + slug,
                 "file": slug + ".html",
                 "source": path,
-                "updated": _git_date(path),
+                "guide_problems": guide_problems,
+                # a guide is as new as its newest input: its own text, the
+                # product's rules, or its source list
+                "updated": max(_git_date(d) for d in deps),
                 "body_html": body_html,
                 "words": len(_text(body_html).split()),
             })
@@ -170,6 +265,7 @@ def check(pages, rendered, all_urls):
     inbound = {p["url"]: 0 for p in pages}
     for p in pages:
         tag = p["url"]
+        problems += [f"{tag}: {g}" for g in p.get("guide_problems", [])]
         if len(p["title"]) > 60:
             problems.append(f"{tag}: title is {len(p['title'])} chars (max 60)")
         if not 70 <= len(p["description"]) <= 155:

@@ -1,0 +1,240 @@
+{
+ "key": "plantBasedAthlete",
+ "name": "Plant-Based Athlete",
+ "tagline": "Soy-anchored bowls, 30g+ protein, global plant mains",
+ "presets": 15,
+ "info": {
+  "whoFor": "You're vegan, you train hard, and you want the eating sized for it. Big, protein-dense bowls on tofu, tempeh, edamame, seitan, and lentils. The week runs on the world's plant-protein cooking, Korean braises, dal, Vietnamese noodle bowls, mujadara. Each named for what it is.",
+  "callouts": [
+   {
+    "icon": "bolt",
+    "title": "Puts real protein in every bowl",
+    "caption": "Soy or seitan beside the beans, 30 to 40 grams a main"
+   },
+   {
+    "icon": "leaf",
+    "title": "Serves nitrate-rich veg every day",
+    "caption": "Arugula, spinach, or roasted beets in real portions, not a garnish"
+   },
+   {
+    "icon": "clock",
+    "title": "Times fiber around your training",
+    "caption": "Big-fiber plates away from training, a lighter plate close to it"
+   }
+  ],
+  "whySelect": "Here's the honest headline: parity, not superiority. In a twelve-week training study, long-term vegans and meat eaters, brought to the same high protein, both gained muscle and strength with no real difference. So we won't sell you a faster body. We plan the things a plant-forward week makes easy, each judged on its own research. A few things a recipe can't cover: creatine and beta-alanine only come from meat and fish, and B12 and long-chain omega-3 are a supplement question. Those belong with your care team. If kids, teens, or anyone pregnant or nursing is eating from these plans, B12 is non-negotiable, and it's worth talking to a doctor or dietitian.",
+  "slots": [
+   {
+    "key": "postworkout",
+    "why": "A high-fiber week blunts appetite, so the post-session plate goes carb-first, lighter in fiber, and easy to get down."
+   },
+   {
+    "key": "snack",
+    "why": "An afternoon plate spreads protein through the day, and keeps cocoa or tea clear of the iron-heavy meals."
+   },
+   {
+    "key": "dessert",
+    "why": "This is where the deeply colored fruit goes: berries, pomegranate, cherries, dates with tahini, and cocoa."
+   }
+  ]
+ },
+ "maxComplexity": null,
+ "palette": {
+  "cuisines": [
+   "Korean",
+   "Indian",
+   "Vietnamese",
+   "Middle Eastern",
+   "Japanese",
+   "Thai"
+  ],
+  "proteins": [
+   "extra-firm tofu",
+   "tempeh",
+   "seitan",
+   "shelled edamame",
+   "red lentils",
+   "chickpeas",
+   "mung beans",
+   "dried fava beans",
+   "yellow split peas",
+   "pumpkin seeds"
+  ],
+  "grains": [
+   "jasmine rice",
+   "brown rice",
+   "soba noodles",
+   "rice noodles",
+   "rolled oats",
+   "pearl barley",
+   "pita or roti",
+   "good white bread",
+   "potatoes (Yukon or russet)"
+  ],
+  "vegetables": [
+   "arugula (rocket)",
+   "spinach",
+   "beets",
+   "bok choy",
+   "gai lan (Chinese broccoli)",
+   "collard greens",
+   "broccoli",
+   "shiitake mushrooms",
+   "kabocha squash",
+   "red bell peppers"
+  ],
+  "flavors": [
+   "gochujang",
+   "garam masala",
+   "tamarind",
+   "doenjang",
+   "gochugaru (Korean chili flakes)",
+   "nutritional yeast",
+   "curry leaves and mustard seed (tadka)",
+   "pomegranate molasses"
+  ],
+  "breakfast": [
+   "tofu scramble with crispy potatoes, turmeric, and nutritional yeast",
+   "savory oats cooked in fortified soy drink with edamame, scallion, and gochugaru",
+   "overnight oats with berries, ground flax, and a spoon of cocoa",
+   "besan chilla, chickpea-flour pancakes with tomato and cilantro",
+   "congee simmered in shiitake and kombu stock with silken tofu, edamame, and gochugaru",
+   "smoothie of fortified soy drink, silken tofu, banana, spinach, and hemp hearts"
+  ],
+  "lunch": [
+   "big arugula and roasted beet bowl with lentils, walnuts, and orange",
+   "tempeh banh mi with walnut pate, pickled carrot, and daikon",
+   "cold soba bowl with edamame, nori, and a sesame and nutritional-yeast dressing",
+   "mujadara, lentils and rice under crispy onions, with lemon",
+   "ful medames, slow-simmered fava beans, with flatbread and tomato salad"
+  ],
+  "dinner": [
+   "dal tadka with rice and sauteed greens, tempered in oil",
+   "palak tofu, spinach simmered with tofu and warm spices, with rice",
+   "dubu jorim, braised tofu glazed with soy, gochugaru, and maple over kelp-shiitake stock, with rice",
+   "bun chay, lemongrass tofu and rice noodles with herbs, crushed peanuts, and nuoc cham chay",
+   "seitan bulgogi in a soy-and-pear marinade with rice and lettuce wraps",
+   "edamame and shiitake donburi over sticky rice, finished with nori and nutritional-yeast furikake",
+   "tofu and long-bean pad prik khing with jasmine rice, made with vegan curry paste"
+  ],
+  "extras": "roasted pumpkin seeds and edamame by the handful, dates with tahini, a bowl of berries or pomegranate seeds most days, dark chocolate or cocoa stirred into warm soy drink between meals, and a plain roasted nori snack pack seasoned with just salt and oil a couple of times a week",
+  "adventure": "open"
+ },
+ "rules": [
+  {
+   "n": 1,
+   "text": "This household is fully vegan, so plants carry every plate: tofu, tempeh, edamame, seitan, lentils, chickpeas, mung beans, nuts, and seeds do the protein work, with whole plants leading and mock meats an occasional convenience rather than the protein plan.",
+   "sha": "49bb44de3e",
+   "enforced": true,
+   "constraints": [
+    {
+     "kind": "exclude",
+     "label": "vegan",
+     "minutes": null
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "text": "Every main gets a soy or seitan anchor sitting next to its beans: tofu stirred through the dal, tempeh crumbled into the mapo tofu, edamame folded into the donburi, so the plate reaches an athlete's protein without landing most of a day's fiber in one sitting. Seitan is wheat, so it sits out for anyone at the table who cannot eat gluten, and fava beans sit out for anyone with G6PD deficiency.",
+   "sha": "ba369f0401",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 3,
+   "text": "Each main is built around roughly a quarter to four tenths of a gram of protein per kilogram you weigh, which lands most training adults at 30 to 40 grams a plate, generous portions in big bowls, because the evidence suggests plant sources need a bigger dose, around 30 grams rather than 20, to do the same job, putting plant meals at the top of the 20 to 40 gram per-dose range the International Society of Sports Nutrition sets rather than the bottom of it.",
+   "sha": "7af1d1243d",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 4,
+   "text": "Protein lands across four eating occasions spaced three to four hours apart, breakfast, lunch, a real afternoon plate, and dinner, instead of stacking most of the day's protein at night.",
+   "sha": "f7337b2a38",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 5,
+   "text": "A nitrate-dense vegetable lands every day and lands in volume, not as a garnish: a big bowl of arugula, a generous serving of spinach wilted down, or roasted beets, rotating between them because measured head to head the greens raise blood nitrate and nitrite as well as beet juice does. Where the day has a training slot, this serving sits at the meal a couple of hours before it rather than after it, and on days without one it just sits with lunch or dinner. Any plate gets the same nitrate from the same vegetables, this way of eating simply makes it a daily habit rather than an occasional one.",
+   "sha": "ccffbe5125",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 6,
+   "text": "The nitrate vegetables get roasted, steamed, sauteed, or served raw, and when they go into a braise, a dal, or a soup the liquid gets served with them, because boiling and draining sends a quarter to more than half of the nitrate down the sink.",
+   "sha": "c4b7e2a24a",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 7,
+   "text": "Dinner travels: a Korean braise one night, a dal the next, a Vietnamese noodle bowl after that, each named for what it actually is with a plain-English gloss, and where a tradition is not vegan by default the recipe note names the swap, oil for ghee, kelp and shiitake stock for anchovy.",
+   "sha": "2b8a1f003e",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 8,
+   "text": "Iron-dense meals get a vitamin C partner in the same bowl, lemon squeezed over the dal, tomatoes through the ful, peppers and lime in the noodle bowl, and tea, coffee, and cocoa sit between meals, about an hour off the iron-heaviest plate of the day, rather than on top of it.",
+   "sha": "78a80d9b67",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 9,
+   "text": "Fortified foods carry B12 in two or three separate eatings a day, fortified soy or pea drink at breakfast and in smoothies, nutritional yeast stirred into scrambles, dressings, and bowls at the end of cooking, and the nutritional yeast label gets read because some brands carry none at all, as do the gochujang and doenjang labels, since a few brands add anchovy for umami. Many vegans take a B12 supplement as well, which is the most reliable route and a conversation for your care team.",
+   "sha": "9f2740952f",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 10,
+   "text": "Calcium comes from three absorbable hits a day: calcium-set tofu, a well-shaken fortified plant drink, and cooked bok choy, broccoli, or kale, whose calcium absorbs about as well as dairy's, with collard greens and gai lan alongside them. Spinach is a fine green and a good nitrate source but a poor calcium source, so it never counts toward the three. That same soy-and-cruciferous backbone, with quinoa, beans, and a spoon of wheat germ beside it, is also where this way of eating finds its choline, which plant foods are genuinely low in, so it gets planned rather than left to luck.",
+   "sha": "f98fd78edb",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 11,
+   "text": "Nuts and seeds land every day and do two jobs: pumpkin, cashew, and sunflower seeds for zinc and iron, and an omega-3 spoonful, ground flax or chia through the oats and smoothies, walnuts over the bowl, hemp hearts on almost anything, since a single ounce of walnuts clears the day's ALA target, the one plant omega-3 with an official number, on its own. Beans and grains show up in their soaked, sprouted, or fermented forms, tempeh, doenjang, plain miso rather than the dashi-blended kind, sourdough, overnight-soaked beans, because that is what frees the zinc and iron locked inside them.",
+   "sha": "447a608938",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 12,
+   "text": "Iodized table salt is the house finishing salt, since sea salt, kosher salt, and pink salt are not iodized and cannot be counted on for it, and nori is the seaweed of the week, a couple of times over sheets, nutritional-yeast furikake, or plain roasted snack packs. Kombu, wakame, and kelp stay occasional flavor items because their iodine swings wildly from one package to the next.",
+   "sha": "26608c83a7",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 13,
+   "text": "Vitamin C and E arrive on the plate rather than out of high-dose pills, because the trials that loaded those two far above anything food delivers blunted some of the cell signals training is meant to switch on. So the colour comes as food and every day: berries by the bowl, pomegranate over the grain bowl, red grapes, cherries when they are around, and the polyphenol carriers this way of eating already runs on, black beans, cocoa, red onion, and olives.",
+   "sha": "c4d0b75cc7",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 14,
+   "text": "Fiber is placed, not just piled up: the heaviest-fiber plates, a whole bowl of lentils, barley, a big cruciferous pile, sit furthest from hard training, and the plate closest to a session goes low residue and moderate in fat, white rice, good bread, peeled potatoes, ripe banana, tofu rather than a bowl of beans, vegetables cooked rather than raw, with the onion-and-garlic-heavy dishes, the coconut milk curries, and the nut-loaded bowls placed further out. Where a household rule names training days or a session time, the light plate is the one closest to it; otherwise breakfast is the light plate and the big-fiber bowls sit at dinner. Stomach trouble during hard efforts is common enough among endurance athletes to plan around, and most athletes are starting below general fiber targets rather than above them, so the week climbs toward it across about six weeks rather than in one.",
+   "sha": "c7bc17e14e",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 15,
+   "text": "Carbs are generous and unapologetic, rice, potatoes, noodles, oats, and fruit sized to the training week, and the meal after a hard session is carb-first and easy to get down: a tofu scramble with crispy potatoes, a rice and edamame bowl, or a blended breakfast of fortified soy drink, oats, banana, dates, and nut butter. Energy-dense additions are built in rather than left to appetite, nut butter and tahini stirred through, avocado on the bowl, dates and dried fruit, a real pour of olive oil, because high-fiber plant plates fill you up before they have paid for the training.",
+   "sha": "c1c79b0964",
+   "enforced": false,
+   "constraints": []
+  }
+ ],
+ "provenance": {
+  "server": "599dc96",
+  "app": "b55bd8d"
+ }
+}

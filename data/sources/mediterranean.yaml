@@ -1,0 +1,98 @@
+# Every entry was opened and the cited claim checked against it on the
+# `verified` date. Add a source only after doing the same.
+medas-items:
+  title: "A 14-Item Mediterranean Diet Assessment Tool and Obesity Indexes among High-Risk Subjects: The PREDIMED Trial"
+  publisher: "Martínez-González et al., PLOS ONE"
+  year: 2012
+  url: "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0043134"
+  verified: 2026-11-30
+predimed-2018:
+  title: "Primary Prevention of Cardiovascular Disease with a Mediterranean Diet Supplemented with Extra-Virgin Olive Oil or Nuts"
+  publisher: "Estruch et al., New England Journal of Medicine"
+  year: 2018
+  url: "https://pubmed.ncbi.nlm.nih.gov/29897866/"
+  verified: 2026-11-30
+predimed-retraction:
+  title: "PREDIMED Study Retraction and Republication"
+  publisher: "The Nutrition Source, Harvard T.H. Chan School of Public Health"
+  year: 2018
+  url: "https://nutritionsource.hsph.harvard.edu/2018/06/22/predimed-retraction-republication/"
+  verified: 2026-11-30
+oldways:
+  title: "Mediterranean Diet"
+  publisher: "Oldways"
+  year: "read November 2026"
+  url: "https://oldwayspt.org/traditional-diets/mediterranean-diet"
+  verified: 2026-11-30
+oldways-background:
+  title: "Mediterranean Diet Background"
+  publisher: "Oldways"
+  year: "read November 2026"
+  url: "https://oldwayspt.org/for-professionals/heritage-diet-background/mediterranean-diet-background/"
+  verified: 2026-11-30
+aha-fish:
+  title: "Fish and Omega-3 Fatty Acids"
+  publisher: "American Heart Association"
+  year: "read November 2026"
+  url: "https://www.heart.org/en/healthy-living/healthy-eating/eat-smart/fats/fish-and-omega-3-fatty-acids"
+  verified: 2026-11-30
+fda-fish:
+  title: "Advice about Eating Fish"
+  publisher: "U.S. Food and Drug Administration"
+  year: "read November 2026"
+  url: "https://www.fda.gov/food/consumers/advice-about-eating-fish"
+  verified: 2026-11-30
+legumes-lpi:
+  title: "Legumes"
+  publisher: "Linus Pauling Institute, Oregon State University"
+  year: "read November 2026"
+  url: "https://lpi.oregonstate.edu/mic/food-beverages/legumes"
+  verified: 2026-11-30
+whole-grains:
+  title: "Whole grain consumption and risk of cardiovascular disease, cancer, and all cause and cause specific mortality: systematic review and dose-response meta-analysis of prospective studies"
+  publisher: "Aune et al., BMJ"
+  year: 2016
+  url: "https://pubmed.ncbi.nlm.nih.gov/27301975/"
+  verified: 2026-11-30
+nuts-mortality:
+  title: "Frequency of nut consumption and mortality risk in the PREDIMED nutrition intervention trial"
+  publisher: "Guasch-Ferré et al., BMC Medicine"
+  year: 2013
+  url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3738153/"
+  verified: 2026-11-30
+trichopoulou-2003:
+  title: "Adherence to a Mediterranean diet and survival in a Greek population"
+  publisher: "Trichopoulou et al., New England Journal of Medicine"
+  year: 2003
+  url: "https://pubmed.ncbi.nlm.nih.gov/12826634/"
+  verified: 2026-11-30
+unesco:
+  title: "Mediterranean diet"
+  publisher: "UNESCO Representative List of the Intangible Cultural Heritage of Humanity"
+  year: 2013
+  url: "https://ich.unesco.org/en/RL/mediterranean-diet-00884"
+  verified: 2026-11-30
+family-meals:
+  title: "Is frequency of shared family meals related to the nutritional health of children and adolescents?"
+  publisher: "Hammons and Fiese, Pediatrics"
+  year: 2011
+  url: "https://pubmed.ncbi.nlm.nih.gov/21536618/"
+  verified: 2026-11-30
+repeated-exposure:
+  title: "Repeated exposure to food and food acceptability in infants and toddlers: a systematic review"
+  publisher: "Spill et al., American Journal of Clinical Nutrition"
+  year: 2019
+  url: "https://pubmed.ncbi.nlm.nih.gov/30982874/"
+  verified: 2026-11-30
+cochrane-2019:
+  title: "Mediterranean-style diet for the primary and secondary prevention of cardiovascular disease"
+  publisher: "Rees et al., Cochrane Database of Systematic Reviews"
+  year: 2019
+  url: "https://pubmed.ncbi.nlm.nih.gov/30864165/"
+  verified: 2026-11-30
+who-alcohol:
+  title: "No level of alcohol consumption is safe for our health"
+  publisher: "World Health Organization, Regional Office for Europe"
+  year: 2023
+  url: "https://www.who.int/europe/news/item/04-01-2023-no-level-of-alcohol-consumption-is-safe-for-our-health"
+  verified: 2026-11-30

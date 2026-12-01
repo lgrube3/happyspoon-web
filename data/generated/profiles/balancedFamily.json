@@ -1,0 +1,198 @@
+{
+ "key": "balancedFamily",
+ "name": "Balanced Family",
+ "tagline": "Kid-friendly, build-your-own, hidden veg",
+ "presets": 12,
+ "info": {
+  "whoFor": "Kids at the table, and tired of cooking two dinners? This is the fix. One meal everyone builds their own plate from, a safe favorite always on it, a known veg beside a gentle new one, heat kept on the side for the grown-ups.",
+  "callouts": [
+   {
+    "icon": "heart",
+    "title": "Cooks one dinner, not two",
+    "caption": "A safe food on every plate, so every kid opts in."
+   },
+   {
+    "icon": "clock",
+    "title": "Grows more adventurous eaters",
+    "caption": "One new food a week, beside a favorite, offered again and again."
+   },
+   {
+    "icon": "leaf",
+    "title": "Hides veg where it disappears",
+    "caption": "Some served plain, the rest blended into sauces out of sight."
+   }
+  ],
+  "whySelect": "Kids don't learn to eat by being told to clean their plate. They learn by repetition. The same new food, calmly, again and again, with no pressure on. That's the thread through the pediatric and feeding guidance, Ellyn Satter's work included, and it's what this plans around: one shared dinner, a safe food on every plate, and new foods that keep coming back week after week.",
+  "slots": [
+   {
+    "key": "kidslunch",
+    "why": "Packed lunches quietly keep re-offering foods they're still learning, a safe favorite always in the box."
+   },
+   {
+    "key": "snack",
+    "why": "Dip-and-veg plates and fruit turn between-meal moments into easy, no-pressure vegetable exposure."
+   }
+  ]
+ },
+ "maxComplexity": null,
+ "palette": {
+  "cuisines": [
+   "Tex-Mex",
+   "Asian-inspired (stir-fries and noodle bowls)",
+   "Italian-American",
+   "American comfort (casseroles and baked-potato bars)",
+   "classic American diner"
+  ],
+  "proteins": [
+   "chicken thighs",
+   "chicken breasts",
+   "ground turkey",
+   "chicken sausage",
+   "meatballs",
+   "cod or another mild white fish",
+   "eggs",
+   "black beans",
+   "ground beef"
+  ],
+  "grains": [
+   "whole-wheat or chickpea pasta",
+   "corn or flour tortillas",
+   "jasmine or basmati rice",
+   "potatoes (Yukon, russet, or sweet)",
+   "couscous (regular or pearl)",
+   "gnocchi"
+  ],
+  "vegetables": [
+   "broccoli",
+   "carrots",
+   "corn",
+   "sweet potato",
+   "bell peppers",
+   "zucchini",
+   "peas",
+   "cucumber"
+  ],
+  "flavors": [
+   "Italian seasoning",
+   "pesto",
+   "sesame-ginger",
+   "smoked paprika",
+   "a handful of fresh cilantro, dill, mint, or basil",
+   "chili crisp or chili crunch"
+  ],
+  "breakfast": [
+   "french toast or protein pancakes",
+   "breakfast burritos or tacos",
+   "yogurt parfaits with granola and fruit",
+   "veggie-and-cheese omelets or scrambles",
+   "egg muffin cups or a frittata"
+  ],
+  "lunch": [
+   "build-your-own bento boxes with turkey pinwheels, cheese, crackers, and fruit",
+   "quesadilla triangles with a side of mild salsa and guacamole",
+   "chicken sausage and veggie pasta salad",
+   "mini bagel pizzas with a blended-vegetable sauce",
+   "rainbow veggie wraps with hummus and shredded carrot"
+  ],
+  "dinner": [
+   "build-your-own burrito bowls with shredded chicken thighs, black beans, corn, and toppings",
+   "baked turkey-and-zucchini meatballs with hidden-veg marinara over gnocchi",
+   "sesame-ginger chicken-thigh and vegetable noodle bowls everyone builds themselves",
+   "make-your-own personal pizzas with a blended-vegetable sauce",
+   "loaded baked potato bar with broccoli, cheese, and bean chili",
+   "build-your-own fish taco bar with mild cod, cabbage slaw, and lime crema"
+  ],
+  "extras": "Fruit-forward desserts like berry-yogurt popsicles, apple nachos, and banana-oat cookies, plus dip-and-veg snack plates with hummus and ranch.",
+  "adventure": "familiar"
+ },
+ "rules": [
+  {
+   "n": 1,
+   "text": "Cook one dinner for the whole table and set the parts out in separate bowls, taco and burrito bars, rice and grain bowls, pizzas everyone tops themselves, so each kid builds their own plate. We do not make a second, separate meal just for the kids.",
+   "sha": "0969cd1ed4",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 2,
+   "text": "Every dinner keeps at least one food the kids reliably eat, bread, rice, pasta, a potato, or a familiar fruit, so no one leaves the table hungry and dinner is far less likely to become a standoff.",
+   "sha": "c2f9c1ff21",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 3,
+   "text": "One new-to-the-kids food shows up each week, a small serving set right beside a favorite, and it comes back on the menu several weeks running, because new foods are often cited as taking eight to fifteen friendly tries and most of us give up after only three or four.",
+   "sha": "a48bdaf7db",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 4,
+   "text": "Dinner pairs a vegetable the kids already like with one stretch vegetable they are still meeting, both served in plain sight and low-key, with a familiar dip standing by to make the first bite easier.",
+   "sha": "766c2920e2",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 5,
+   "text": "Blend extra vegetables in where they cook down out of sight, grated into red sauces, pureed into soups, folded into meatballs and muffins, always on top of vegetables served whole and visible, never in place of them.",
+   "sha": "1693857fdc",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 6,
+   "text": "Keep the main dish mild and set the heat and the bold sauces on the side, hot sauce, salsa, chili crisp, and pepper flakes for the grown-ups, so one pan feeds every palate at the table.",
+   "sha": "bd1c30b1a5",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 7,
+   "text": "How much lands on the fork is the kids' call: grown-ups decide what is served and when, kids decide how much they eat. No clean-plate rule, no bribes, no one-more-bite, and seconds wait a few minutes for hunger to catch up.",
+   "sha": "a051a2bd20",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 8,
+   "text": "Lean each dinner toward a balanced plate, roughly half fruits and vegetables, with a whole or familiar grain and a protein the family likes, and milk or yogurt alongside.",
+   "sha": "6a361ba1a8",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 9,
+   "text": "Portions size to each kid, kid plates for kids and generous carbs for growing appetites, with more for anyone still hungry and never a tiny plate and never dieting. Grown-ups take the grown-up portions.",
+   "sha": "7f706b0024",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 10,
+   "text": "Fruit is the everyday dessert on school nights, and sweets stay a sometimes treat rather than a forbidden one, because a locked-away treat only turns up the wanting.",
+   "sha": "c72d01df61",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 11,
+   "text": "Water and milk are the everyday drinks at the table, and soda and sugary drinks stay off the weekly plan.",
+   "sha": "50dccc02b0",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 12,
+   "text": "Bring the kids into the kitchen once on the weekend for a meal they help wash, stir, or top, because kids who help make dinner come to the table readier to taste it.",
+   "sha": "013ff64b20",
+   "enforced": false,
+   "constraints": []
+  }
+ ],
+ "provenance": {
+  "server": "599dc96",
+  "app": "b55bd8d"
+ }
+}

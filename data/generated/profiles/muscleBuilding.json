@@ -1,0 +1,199 @@
+{
+ "key": "muscleBuilding",
+ "name": "Muscle Building",
+ "tagline": "40g protein per main, calorie surplus, casein nights",
+ "presets": 13,
+ "info": {
+  "whoFor": "You're building muscle. You'd rather do it on real food than powders and bland chicken and rice. Every main lands 40 g of protein, the surplus comes from whole milk and olive oil instead of giant plates, and the night ends on a bowl of cottage cheese.",
+  "callouts": [
+   {
+    "icon": "bolt",
+    "title": "Builds every main around 40 g",
+    "caption": "Chicken, beef, salmon, or tuna portioned for real growth"
+   },
+   {
+    "icon": "clock",
+    "title": "Feeds muscle while the house sleeps",
+    "caption": "Cottage cheese, Greek yogurt, or milk before bed, never a powder"
+   },
+   {
+    "icon": "heart",
+    "title": "Spreads protein across the day",
+    "caption": "Four real doses beat piling it into dinner"
+   }
+  ],
+  "whySelect": "The pros build muscle on real food, not supplements. The trials behind modern muscle nutrition, including a meta-analysis of 49 studies and 1,863 lifters that pinned down where protein gains max out, become a plan you can actually cook: 40 g mains, a modest surplus from olive oil and whole milk instead of giant plates, and a bowl of cottage cheese before bed. No powders, and a surplus modest enough to add muscle, not fat.",
+  "slots": [
+   {
+    "key": "snack",
+    "why": "A fridge-only smoothie for the days your appetite gives out before the calories do."
+   },
+   {
+    "key": "dessert",
+    "why": "Your evening casein bowl gets planned like any other meal."
+   }
+  ]
+ },
+ "maxComplexity": null,
+ "palette": {
+  "cuisines": [
+   "classic American diner",
+   "Tex-Mex",
+   "Italian-American",
+   "Greek",
+   "steakhouse and grill classics",
+   "Hawaiian-style teriyaki and rice bowls"
+  ],
+  "proteins": [
+   "chicken breasts",
+   "flank steak",
+   "sirloin steak",
+   "lean ground beef",
+   "salmon",
+   "canned tuna",
+   "eggs",
+   "ground turkey",
+   "shrimp"
+  ],
+  "grains": [
+   "jasmine or basmati rice",
+   "potatoes (Yukon, russet, or sweet)",
+   "whole-wheat or chickpea pasta",
+   "quinoa",
+   "brown rice"
+  ],
+  "vegetables": [
+   "broccoli",
+   "bell peppers",
+   "spinach",
+   "green beans",
+   "sweet potatoes",
+   "asparagus"
+  ],
+  "flavors": [
+   "sesame-ginger",
+   "smoked paprika",
+   "chipotle in adobo",
+   "pesto",
+   "Cajun or blackening seasoning",
+   "chili-lime (Tajín-style)"
+  ],
+  "breakfast": [
+   "egg muffin cups or a frittata",
+   "cottage cheese bowls",
+   "protein smoothies with fruit and nut butter",
+   "savory grain bowls (oatmeal or quinoa) with an egg"
+  ],
+  "lunch": [
+   "big rice bowl with chicken and vegetables",
+   "beef and bean burrito bowl",
+   "tuna pasta salad",
+   "steak and potato plate"
+  ],
+  "dinner": [
+   "teriyaki salmon rice bowls",
+   "steak and pepper fajita bowls",
+   "chicken souvlaki with potatoes",
+   "turkey-and-ricotta meatballs with pasta"
+  ],
+  "extras": "casein-forward evening bites like cottage cheese or Greek yogurt with fruit, and fridge-ready protein shakes",
+  "adventure": "familiar"
+ },
+ "rules": [
+  {
+   "n": 1,
+   "text": "Every lunch and dinner main is built around 40 g of protein for the trainee — about 130 g of cooked chicken breast, 140 g of lean beef, a large salmon fillet, or a drained can and a half of tuna — and a heavier trainee scales up: the day should land near 0.75 grams of protein per pound of bodyweight.",
+   "sha": "1e1c6eb5db",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 2,
+   "text": "Breakfast is a real protein meal, around 30 g, built to break the skimpy-breakfast habit: whole eggs with Greek yogurt on the side, a cottage cheese and oat bowl, or oats cooked in milk topped with Greek yogurt — eggs alone land well under the leucine trigger, so dairy rides alongside.",
+   "sha": "3f58a22b3f",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 3,
+   "text": "Protein spreads evenly across the day — breakfast, lunch, dinner, and the trainee's evening bite each carry a real dose — the same daily grams produce about a quarter more muscle-building response spread evenly than piled into one big dinner.",
+   "sha": "7fb8ccee8e",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 4,
+   "text": "The trainee closes the evening with slow protein straight from the fridge — a bowl of cottage cheese, thick Greek yogurt with fruit and honey, or a tall glass of milk — the casein in dairy digests slowly through the night, an easy extra dose on the day's total; kids join only if they are genuinely hungry.",
+   "sha": "8e385ac983",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 5,
+   "text": "The calorie surplus is modest and comes from calorie-dense whole foods: olive oil over grains and vegetables, nut butter stirred into oats, avocado, whole milk, and dried fruit — a few hundred extra calories a day builds muscle at the rate muscle actually grows, while bigger piles of food just turn to fat.",
+   "sha": "6a71f03e00",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 6,
+   "text": "Dinner is one shared meal served as components — protein, starch, and vegetables each in their own dish at the center of the table — the trainee takes the biggest scoops of protein and starch, everyone else helps themselves to appetite, and nobody cooks a second dinner.",
+   "sha": "01d0df8ad4",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 7,
+   "text": "Every main carries a proper starch — rice, potatoes, sweet potatoes, pasta, or whole-grain bread — carbs are what power hard training, and they stay on the plate every single day, not saved for workout days.",
+   "sha": "aab6916298",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 8,
+   "text": "Whole eggs are a house staple, yolk and all: at the same grams of protein, whole eggs outperformed egg whites for muscle-building response, so the yolk stays in the scramble, the fried rice, and the lunchbox.",
+   "sha": "6ed89582de",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 9,
+   "text": "When appetite gives out before the calories do, blend the smoothie from groceries — whole milk or kefir, Greek yogurt, oats, peanut butter, banana, frozen berries — a snack that drinks like a shake and comes entirely from the fridge.",
+   "sha": "cffeb40c92",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 10,
+   "text": "Meal times bend to the family, not the workout: a protein-anchored meal within a few hours before or after training covers recovery fully, because the post-exercise window is hours wide — nobody rushes a plate to beat an imaginary clock.",
+   "sha": "610fe45aa9",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 11,
+   "text": "Color lands on every plate, mains included — a muscle-building menu drifts beige fast, and the fiber, potassium, and vitamins in vegetables and fruit carry the recovery that protein alone cannot — berries, bananas, and citrus double as dessert.",
+   "sha": "aa3f0e2788",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 12,
+   "text": "Everyday proteins come fresh from the case: chicken thighs and breast, lean beef, salmon, canned tuna, eggs, Greek yogurt, and cottage cheese — with eggs, canned fish, chicken thighs, milk, and lentils doing the budget lifting — while bacon, sausage, and deli meat show up as occasional flavor, a couple of times a week at most, never the day's protein anchor.",
+   "sha": "15089f3ade",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 13,
+   "text": "Kids and teens eat the same table at their own appetite — growing bodies need solid protein at each meal, and that is the whole ask — the surplus, the biggest scoops, and the evening casein bowl belong to the trainee alone; nobody under eighteen is pushed to bulk.",
+   "sha": "7ca7056129",
+   "enforced": false,
+   "constraints": []
+  }
+ ],
+ "provenance": {
+  "server": "599dc96",
+  "app": "b55bd8d"
+ }
+}

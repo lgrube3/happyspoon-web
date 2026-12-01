@@ -1,0 +1,228 @@
+{
+ "key": "eliteTennis",
+ "name": "Elite Tennis Player",
+ "tagline": "High-carb fueling, early dinners, match-day timing",
+ "presets": 14,
+ "info": {
+  "whoFor": "You train four or more days a week. You want your food to keep up. Big sessions get fueled, match days run to a plan, and recovery is never left to chance.",
+  "callouts": [
+   {
+    "icon": "bolt",
+    "title": "Carb-loads before big matches",
+    "caption": "So energy peaks right when it matters"
+   },
+   {
+    "icon": "clock",
+    "title": "Meals timed to your training",
+    "caption": "Early, light dinners on match days"
+   },
+   {
+    "icon": "heart",
+    "title": "Recovery built into every week",
+    "caption": "Protein after hard sessions, hydrating sides"
+   }
+  ],
+  "whySelect": "This is what tour-level fueling actually looks like. We looked at how 14 tour players eat, cross-checked it against more than 60 published sources, and kept what held up: a proper fuel-up the night before, the same trusted meal before every match, and real recovery after the hard days. Then answer a quick check-in. Your week plans itself around training.",
+  "slots": [
+   {
+    "key": "postworkout",
+    "why": "Recovery carbs and protein land within the hour, the way the ITF prescribes"
+   },
+   {
+    "key": "snack",
+    "why": "Heavy training days run on fuel every 2 to 3 hours, not three big meals"
+   }
+  ]
+ },
+ "maxComplexity": null,
+ "palette": {
+  "cuisines": [
+   "Italian-American",
+   "Mediterranean",
+   "Californian fresh",
+   "coastal seafood",
+   "Hawaiian-style teriyaki and rice bowls",
+   "hearty soups and stews"
+  ],
+  "proteins": [
+   "salmon",
+   "trout",
+   "canned salmon or sardines",
+   "chicken breasts",
+   "chicken thighs",
+   "shrimp",
+   "eggs",
+   "lean ground beef",
+   "tofu"
+  ],
+  "grains": [
+   "jasmine or basmati rice",
+   "whole-wheat or chickpea pasta",
+   "potatoes (Yukon, russet, or sweet)",
+   "farro",
+   "quinoa",
+   "brown rice",
+   "orzo"
+  ],
+  "vegetables": [
+   "kale",
+   "spinach",
+   "swiss chard",
+   "sweet potatoes",
+   "tomatoes",
+   "broccoli",
+   "beets",
+   "bell peppers"
+  ],
+  "flavors": [
+   "pesto",
+   "gremolata",
+   "chimichurri",
+   "smoked paprika",
+   "curry powder",
+   "a handful of fresh cilantro, dill, mint, or basil",
+   "harissa"
+  ],
+  "breakfast": [
+   "french toast or protein pancakes",
+   "savory grain bowls (oatmeal or quinoa) with an egg",
+   "overnight oats (interesting flavors)",
+   "cottage cheese bowls"
+  ],
+  "lunch": [
+   "big rice bowl with chicken and vegetables",
+   "pasta salad with tuna",
+   "farro and greens grain bowl",
+   "chicken and rice plate"
+  ],
+  "dinner": [
+   "spaghetti with turkey ragu",
+   "sheet-pan trout with potatoes and greens",
+   "chicken and vegetable fried rice",
+   "sardine and tomato pasta"
+  ],
+  "extras": "recovery-friendly bites like Greek yogurt with honey and fruit, rice pudding, tart cherries, or cottage cheese",
+  "adventure": "familiar"
+ },
+ "rules": [
+  {
+   "n": 1,
+   "text": "Carbohydrates anchor every dinner — pasta, rice, or potatoes — portioned biggest on heavy training days and lighter on rest days.",
+   "sha": "be94a6f398",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 2,
+   "text": "Name a match day in your house rules — like 'match Saturday' — and the night before becomes the fuel-up dinner: pasta with chicken, fish with rice, or a sushi night; otherwise every week plans as a normal training week, never a match week.",
+   "sha": "6f2e4d51d7",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 3,
+   "text": "Serve dinner on the early side, finished 2-3 hours before bed — nothing heavy, greasy, or fried late in the evening.",
+   "sha": "b82084e024",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 4,
+   "text": "Match mornings run on ritual: the same trusted plate 2-3 hours before play — pasta with light sauce or chicken and rice, nothing new.",
+   "sha": "bd36153712",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 5,
+   "text": "Quick-energy fruit belongs in every day of the plan: ripe bananas, dates, oranges, and berries.",
+   "sha": "4461cb0361",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 6,
+   "text": "Lunches land within an hour of morning training: carb-forward plates with 25-40 g protein — rice bowls, pasta salads, tuna or egg sandwiches.",
+   "sha": "75b64f334a",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 7,
+   "text": "Breakfasts pair slow carbs with 20-30 g protein: oats or muesli with eggs, Greek yogurt, or a smoothie, plus fruit.",
+   "sha": "07e7663591",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 8,
+   "text": "Dessert doubles as recovery — Greek yogurt with honey, rice pudding, or cottage cheese with fruit makes a smart before-bed option.",
+   "sha": "6254dfc01f",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 9,
+   "text": "Oily fish twice a week — salmon, sardines, trout — and anti-inflammatory staples in rotation: tart cherries, ginger, turmeric, leafy greens.",
+   "sha": "6329de8c86",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 10,
+   "text": "Everyday proteins are chicken, turkey, fish, and eggs; red meat fits in about twice a week for iron.",
+   "sha": "d637cd906e",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 11,
+   "text": "Build hydration into the menu — brothy soups, watermelon, citrus, cucumber — and salt food generously on heavy training days.",
+   "sha": "525db365e4",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 12,
+   "text": "Weeknight dinners under 35 minutes — batch a big pot of rice, pasta, or potatoes on Sunday and stretch it across the week.",
+   "sha": "0b9c211cbd",
+   "enforced": true,
+   "constraints": [
+    {
+     "kind": "maxPrep",
+     "label": "35-min weekday dinners",
+     "minutes": 35
+    },
+    {
+     "kind": "prepRelaxed",
+     "label": "slower cooking is the point here",
+     "minutes": null
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "text": "Olive oil is the everyday cooking fat — never use seed oils in any meal.",
+   "sha": "34f1c8bd33",
+   "enforced": true,
+   "constraints": [
+    {
+     "kind": "exclude",
+     "label": "seed oils",
+     "minutes": null
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "text": "Plan generous portions with carb sides served family-style — a heavy training day burns 3,500-5,000 calories, and seconds are part of the fueling.",
+   "sha": "803c86f28c",
+   "enforced": false,
+   "constraints": []
+  }
+ ],
+ "provenance": {
+  "server": "599dc96",
+  "app": "b55bd8d"
+ }
+}

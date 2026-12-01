@@ -1,0 +1,194 @@
+{
+ "key": "gutHealth",
+ "name": "Gut Health Reset",
+ "tagline": "Fermented daily, 30 plants a week, low FODMAP swaps",
+ "presets": 11,
+ "info": {
+  "whoFor": "Want fermented food and a wide spread of plants, without turning dinner into a protocol? That's this. Two habits carry it: a ferment every day, thirty different plants across the week. The sensitive-stomach swaps are there for whoever needs them.",
+  "callouts": [
+   {
+    "icon": "leaf",
+    "title": "Puts thirty plants on the week",
+    "caption": "Herbs, spices, seeds, and beans all count toward the tally."
+   },
+   {
+    "icon": "heart",
+    "title": "Rotates the ferments through the week",
+    "caption": "Yogurt, kefir, kimchi, sauerkraut, miso, and tempeh take turns."
+   },
+   {
+    "icon": "clock",
+    "title": "Chills tomorrow's rice on purpose",
+    "caption": "Day-ahead starch feeds the gut bacteria you want."
+   }
+  ],
+  "whySelect": "Gut-health advice that survives a close read is rare. In one Stanford trial, ten weeks of fermented food made people's gut bacteria more varied. High fiber alone didn't. The thirty-plants number is its researchers' guideline, not a threshold. So the week does both: a ferment a day, thirty plants spread across it. The sensitive-stomach swaps are a short trial, not forever. Food planning, not medical advice, and a diagnosed condition belongs with a clinician or dietitian.",
+  "slots": [
+   {
+    "key": "snack",
+    "why": "A planned snack is where extra fruit, seeds, and a fermented bite fit, keeping ferments spread across the day."
+   },
+   {
+    "key": "kidslunch",
+    "why": "Lunchboxes carry fruit, seeds, dips, and yogurt most days, often what pushes the plant count past thirty."
+   }
+  ]
+ },
+ "maxComplexity": null,
+ "palette": {
+  "cuisines": [
+   "Korean",
+   "Japanese",
+   "Eastern European and German (kefir, sauerkraut, rye, and caraway)",
+   "gentle braises, porridges, and broth bowls"
+  ],
+  "proteins": [
+   "tempeh",
+   "ground pork",
+   "eggs",
+   "chicken thighs",
+   "cod or another mild white fish",
+   "red lentils",
+   "black-eyed peas",
+   "yellow split peas",
+   "plain whole-milk yogurt or labneh"
+  ],
+  "grains": [
+   "pearled barley",
+   "steel-cut oats",
+   "soba noodles",
+   "long-fermented sourdough bread",
+   "short-grain rice",
+   "buckwheat groats (kasha)"
+  ],
+  "vegetables": [
+   "napa cabbage",
+   "leeks",
+   "asparagus",
+   "globe artichokes",
+   "daikon radish",
+   "cremini and oyster mushrooms",
+   "cucumbers",
+   "kohlrabi and turnips"
+  ],
+  "flavors": [
+   "fresh dill and chives",
+   "white or red miso",
+   "fresh ginger and turmeric",
+   "toasted sesame oil",
+   "caraway and horseradish",
+   "rice vinegar",
+   "garlic-infused oil"
+  ],
+  "breakfast": [
+   "kefir and seed smoothies with a slightly green banana",
+   "rice porridge with kimchi and a soft egg",
+   "labneh toast on sourdough with herbs and olive oil",
+   "buckwheat porridge with stewed apple and toasted seeds"
+  ],
+  "lunch": [
+   "kimchi and tempeh rice bowl",
+   "miso noodle soup with greens",
+   "yellow split-pea dip with rye crispbread, cucumbers, and a jammy egg",
+   "barley and black-eyed pea salad with cucumber, dill, and a kefir dressing"
+  ],
+  "dinner": [
+   "doenjang jjigae with pork, zucchini, and greens",
+   "chilled-rice kimchi fried rice with a fried egg",
+   "steamed white fish with ginger and scallion greens",
+   "chicken and barley soup with leeks, root vegetables, and dill",
+   "stuffed cabbage rolls braised in tomato with pork and rice"
+  ],
+  "extras": "a spoonful of kimchi or sauerkraut beside the plate, plain kefir and yogurt, fruit with toasted seeds, and a warm miso or vegetable broth",
+  "adventure": "open"
+ },
+ "rules": [
+  {
+   "n": 1,
+   "text": "Something fermented lands on the table every day, and the kind changes rather than repeating two days running: plain yogurt or kefir at breakfast, a quarter cup of kimchi or sauerkraut beside dinner, miso stirred into a soup once the pot is off the heat, labneh or a spoonful of pickled vegetables at lunch, so the week runs on more than one tub.",
+   "sha": "5221566d3a",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 2,
+   "text": "Live cultures come from the refrigerated case and the label says so, and heat is what ends them: buy kimchi, sauerkraut, and miso cold and unpasteurized rather than shelf-stable, stir miso in once the pot is off the heat, and serve a spoonful of kimchi at the table alongside the cooked dish.",
+   "sha": "0c300e3478",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 3,
+   "text": "Ferments spread across the day instead of stacking in one meal, because kimchi, kraut, miso, and olives are all salt-preserved: one fermented item per meal, with the sides around it seasoned lightly, herbs and lemon doing the rest.",
+   "sha": "56b097ec27",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 4,
+   "text": "Thirty different plants across the week is the target, and everything botanical counts: vegetables, fruit, beans, whole grains, nuts, seeds, herbs, and spices, so a three-spice seasoning, a handful of parsley, or a mixed-seed topping each add to the tally, while color variants of one plant count once and refined derivatives like white flour and juice do not count.",
+   "sha": "35d4b6ae28",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 5,
+   "text": "Prebiotic fibers stay in weekly rotation by name: oats and barley, onions, leeks, garlic, asparagus, artichokes, and a slightly green banana. Long-fermented sourdough earns its place on different grounds, chosen because the long ferment strips most of the fructans out of the wheat and lowers the phytate, not for prebiotic fiber.",
+   "sha": "af2b8eeb57",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 6,
+   "text": "Lentils, split peas, and black-eyed peas land most days, in soups, dips, braises, and cold grain bowls, because legumes are one of the few ingredients carrying GOS fiber and resistant starch at the same time, and they are the cheapest way to close the gap between the roughly sixteen grams of fiber most adults eat and the twenty-five to twenty-nine grams a day where the largest review of fiber and health saw the biggest benefit.",
+   "sha": "0c789ed3c4",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 7,
+   "text": "Rice and potatoes get cooked ahead and chilled overnight, then served cold in grain bowls and potato salads or warmed through the next day, because cooling turns some of that starch into the kind gut bacteria feed on, and most of it survives being reheated.",
+   "sha": "c16eecb55b",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 8,
+   "text": "Gentle cooking carries the week: soups, stews, braises, and steamed or roasted vegetables, with a warm broth bowl at least once, miso soup or a vegetable-and-broth bowl, and when a vegetable could go either way it goes cooked, since heat softens the tough fiber that raw salads leave intact, with raw salads still welcome for anyone who enjoys them and deep-fried food and packaged snack food staying occasional.",
+   "sha": "cd40fa5669",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 9,
+   "text": "New-to-the-house gut foods arrive one at a time rather than all at once, and no single day stacks a big bean pot, a new ferment, and a raw salad together, with water on the table at every meal, because going fast is the main reason people end up bloated and quit.",
+   "sha": "9dcc5ae404",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 10,
+   "text": "Keep the easy swaps within reach for anyone at the table with a sensitive stomach, as a trial rather than a permanent cut: store-bought garlic-infused oil instead of chopped garlic, scallion and leek greens and chives instead of the bulbs, a sturdy orange instead of an apple. Fructans dissolve in water and not in oil, which is what lets the infused oil carry the flavor without the trigger.",
+   "sha": "ed254bba73",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 11,
+   "text": "No artificial sweeteners: sweeten with fruit, a little maple syrup, or honey for anyone over one year old, and keep diet sodas and sugar-free syrups off the weekly list.",
+   "sha": "ce5fd3086d",
+   "enforced": true,
+   "constraints": [
+    {
+     "kind": "exclude",
+     "label": "artificial sweeteners",
+     "minutes": null
+    }
+   ]
+  }
+ ],
+ "provenance": {
+  "server": "599dc96",
+  "app": "b55bd8d"
+ }
+}

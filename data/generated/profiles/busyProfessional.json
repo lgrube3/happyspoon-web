@@ -1,0 +1,217 @@
+{
+ "key": "busyProfessional",
+ "name": "Busy Professional",
+ "tagline": "Meal-prep Sundays, desk-friendly lunches, one-pan weeknights",
+ "presets": 14,
+ "info": {
+  "whoFor": "Some weeks have zero slack. You still want real home cooking anyway. One Sunday cook sets up the whole run: lunches that travel, dinners out of one pan, and a freezer for the bad nights.",
+  "callouts": [
+   {
+    "icon": "clock",
+    "title": "Cooks Sunday, coasts to Wednesday",
+    "caption": "One two-hour prep block covers the first half of the week"
+   },
+   {
+    "icon": "bolt",
+    "title": "Gets dinner done in one pan",
+    "caption": "Under 30 minutes on a weeknight, almost nothing to wash"
+   },
+   {
+    "icon": "leaf",
+    "title": "Packs lunches that survive a desk",
+    "caption": "Made once, eaten twice, dressing kept separate"
+   }
+  ],
+  "whySelect": "Good meal prep respects how food actually keeps. We built it on official storage windows, tightened where the science demands it, and on the Sunday systems working dietitians swear by. Then it runs itself. One big cook covers the early days, lunches made once and eaten twice, and a freezer stash for backup.",
+  "slots": [
+   {
+    "key": "snack",
+    "why": "A planned 3 pm bite beats the vending machine and the delivery app."
+   }
+  ]
+ },
+ "maxComplexity": null,
+ "palette": {
+  "cuisines": [
+   "Tex-Mex",
+   "Italian-American",
+   "Southern comfort",
+   "American BBQ",
+   "hearty soups and stews",
+   "Asian-inspired (stir-fries and noodle bowls)"
+  ],
+  "proteins": [
+   "chicken thighs",
+   "ground beef",
+   "ground turkey",
+   "pork shoulder (for slow-cooking)",
+   "beef chuck (for braising)",
+   "black beans",
+   "lentils",
+   "chickpeas",
+   "italian sausage",
+   "salmon"
+  ],
+  "grains": [
+   "quinoa",
+   "farro",
+   "pearled barley",
+   "brown rice",
+   "whole-wheat or chickpea pasta",
+   "potatoes (Yukon, russet, or sweet)"
+  ],
+  "vegetables": [
+   "broccoli",
+   "bell peppers",
+   "sweet potatoes",
+   "cauliflower",
+   "green beans",
+   "tomatoes",
+   "kale"
+  ],
+  "flavors": [
+   "smoked paprika",
+   "chipotle in adobo",
+   "curry powder",
+   "harissa",
+   "pesto",
+   "Cajun or blackening seasoning"
+  ],
+  "breakfast": [
+   "overnight oats (interesting flavors)",
+   "egg muffin cups or a frittata",
+   "protein smoothies with fruit and nut butter",
+   "savory grain bowls (oatmeal or quinoa) with an egg"
+  ],
+  "lunch": [
+   "grain bowl on quinoa or farro",
+   "sturdy pasta salad",
+   "layered jar salad",
+   "beef and bean burrito bowl"
+  ],
+  "dinner": [
+   "big-pot chili",
+   "sheet-pan sausage and vegetables",
+   "one-pot pasta bolognese",
+   "butter chicken over rice"
+  ],
+  "extras": "a planned afternoon snack like Greek yogurt, hummus with veg, nuts, or fruit",
+  "adventure": "familiar"
+ },
+ "rules": [
+  {
+   "n": 1,
+   "text": "Sunday afternoon is the prep block: about two hours producing components, not finished plates — two proteins, a pot of a sturdy grain like quinoa, farro, or barley, trays of roasted vegetables, and a sauce or two — everything cooled fast in shallow containers and straight into the fridge.",
+   "sha": "1ca307e038",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 2,
+   "text": "Sunday dinner is a big pot on purpose — chili, curry, a stew, or a braise — sized to cover Monday's and Tuesday's dinners too, because these are the dishes that taste even better the day after they're cooked.",
+   "sha": "73317aac74",
+   "enforced": true,
+   "constraints": [
+    {
+     "kind": "prepRelaxed",
+     "label": "slower cooking is the point here",
+     "minutes": null
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "text": "The Sunday pot is a crowd-pleaser by design — chili, bolognese, tacos, butter chicken — and every weeknight plate keeps one component the kids already eat, so 6 pm is never a negotiation.",
+   "sha": "cbab70aabb",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 4,
+   "text": "Anything cooked on Sunday gets eaten by Wednesday — cooked food holds three to four days in the fridge — so Thursday and Friday nights run on the freezer stash or a fast fresh cook, not a five-day-old container.",
+   "sha": "fbc420c40f",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 5,
+   "text": "Rice is the one thing that never gets made ahead: cooked rice keeps only about a day even in the fridge, so it is cooked the evening it's eaten or frozen in portions as soon as it cools — quinoa, farro, and barley are the make-ahead grains.",
+   "sha": "bf58c58bed",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 6,
+   "text": "Lunches run on cook once, eat twice: one midday recipe made in a big enough batch to cover two or three days in a row — grain bowls on quinoa or farro, sturdy pasta salads, or layered jar salads built to hold.",
+   "sha": "55b24778d2",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 7,
+   "text": "Every packed lunch is desk-proof: built to eat cold, at room temperature, or with one quick reheat, and dressing travels in its own little container so nothing is wilted by noon.",
+   "sha": "85e783c489",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 8,
+   "text": "A real lunch lands every workday, even the slammed ones, built around 20-30 g of protein plus fiber — a missed lunch tends to come back as a bigger dinner and a draggy afternoon, so midday never gets sacrificed.",
+   "sha": "2527af4681",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 9,
+   "text": "Monday through Thursday, dinner comes out of one vessel — a sheet-pan supper, a one-pot pasta, a single skillet — so cleanup is wiping one pan, not facing a sink full of them.",
+   "sha": "4384ac7dad",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 10,
+   "text": "Weeknight dinners are ready in under 30 minutes door-to-table — thin-pounded cutlets, broiler salmon, frozen shrimp, and the components already prepped on Sunday keep cooking at home faster than waiting on a delivery order.",
+   "sha": "7b80d5d5c7",
+   "enforced": true,
+   "constraints": [
+    {
+     "kind": "maxPrep",
+     "label": "30-min weekday dinners",
+     "minutes": 30
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "text": "Breakfast runs on a short rotation of two or three make-ahead options — overnight oats mixed in one batch that carries Monday through Thursday, egg bites stashed in the freezer for Friday — the same trusted plate, zero 7 am decisions.",
+   "sha": "40ddd58ddf",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 12,
+   "text": "Half of every big Sunday pot goes straight to the freezer the same day, portioned for single dinners, labeled with the dish and the date, eaten within about three months, and reheated until steaming hot.",
+   "sha": "0d9dd00caa",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 13,
+   "text": "The pantry always holds a 20-minute backstop: microwave rice pouches, canned beans and tuna, eggs, tortillas, frozen shrimp and vegetables, and two or three trusted jarred sauces — so the worst weeknight still ends in a home-cooked dinner.",
+   "sha": "88322ddf90",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 14,
+   "text": "Groceries land in one weekly shop, and the menu is sequenced to match: fish, tender greens, and delicate produce show up early in the week, while hardy vegetables, quick fresh roasts, and frozen stand-bys carry the back half.",
+   "sha": "a5cbc3a9fe",
+   "enforced": false,
+   "constraints": []
+  }
+ ],
+ "provenance": {
+  "server": "599dc96",
+  "app": "b55bd8d"
+ }
+}

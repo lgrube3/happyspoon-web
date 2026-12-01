@@ -1,0 +1,206 @@
+{
+ "key": "heartHealthy",
+ "name": "Heart Healthy",
+ "tagline": "Low sodium, lean proteins, fiber-first dinners",
+ "presets": 11,
+ "info": {
+  "whoFor": "Maybe your doctor mentioned blood pressure or cholesterol. You want to cook with your heart in mind, not put the family on a medical diet. So this follows the DASH and American Heart Association playbook: less salt, leaner proteins, more fiber. Familiar weeknight food.",
+  "callouts": [
+   {
+    "icon": "leaf",
+    "title": "Cooks flavor from herbs, not salt",
+    "caption": "Garlic, citrus, and vinegar carry the taste, not the salt shaker"
+   },
+   {
+    "icon": "heart",
+    "title": "Balances cut salt with potassium",
+    "caption": "Sweet potato, spinach, tomatoes, and beans, DASH's second lever"
+   },
+   {
+    "icon": "bolt",
+    "title": "Puts oats and barley to work",
+    "caption": "About 3 grams of soluble fiber daily, the FDA's heart-claim dose"
+   }
+  ],
+  "whySelect": "Cardiologists and the DASH and AHA guidelines already agree on what works. Here it becomes dinner. The two landmark DASH trials dropped blood pressure in people with hypertension about as much as a single medication, so the plan pulls the levers behind that: cutting sodium, balancing it back with potassium, trading saturated fat for unsaturated, and working in the soluble fiber from oats and barley. Food planning, not medical advice.",
+  "slots": [
+   {
+    "key": "snack",
+    "why": "Unsalted nuts, fruit, and hummus with veg keep salty packaged snacks off the list."
+   },
+   {
+    "key": "dessert",
+    "why": "Fruit does the everyday dessert, keeping added sugar well under the AHA's ceiling."
+   }
+  ]
+ },
+ "maxComplexity": null,
+ "palette": {
+  "cuisines": [
+   "Californian fresh",
+   "hearty soups and stews",
+   "American Southwest",
+   "coastal seafood"
+  ],
+  "proteins": [
+   "chicken breasts",
+   "chicken thighs",
+   "salmon",
+   "trout",
+   "cod or another mild white fish",
+   "canned salmon or sardines",
+   "lentils",
+   "chickpeas",
+   "white beans (cannellini or navy)"
+  ],
+  "grains": [
+   "steel-cut oats",
+   "potatoes (Yukon, russet, or sweet)",
+   "pearled barley",
+   "brown rice",
+   "quinoa",
+   "whole-wheat or chickpea pasta"
+  ],
+  "vegetables": [
+   "spinach",
+   "sweet potatoes",
+   "broccoli",
+   "tomatoes",
+   "kale",
+   "green beans",
+   "bell peppers"
+  ],
+  "flavors": [
+   "gremolata",
+   "chimichurri",
+   "Dijon mustard",
+   "a handful of fresh cilantro, dill, mint, or basil",
+   "smoked paprika",
+   "herbes de Provence"
+  ],
+  "breakfast": [
+   "steel-cut oats with berries, walnuts, and cinnamon",
+   "a savory barley or oat bowl with an egg and greens",
+   "veggie omelets with tomato and spinach",
+   "whole-grain toast with mashed avocado and sliced pear"
+  ],
+  "lunch": [
+   "a big white-bean and kale soup with a whole-grain roll",
+   "a barley bowl with roasted vegetables and a lemon-herb dressing",
+   "canned-salmon salad mashed with Dijon over greens",
+   "a lentil and sweet-potato stew"
+  ],
+  "dinner": [
+   "cod baked in parchment with tomatoes, lemon, and herbs",
+   "white-bean and vegetable minestrone",
+   "roasted trout with a barley and green-bean pilaf",
+   "black-bean stuffed sweet potatoes with lime and cilantro"
+  ],
+  "extras": "unsalted almonds and walnuts, hummus with cucumber and pepper strips, no-salt-added canned beans rinsed for salads, and a homemade vinaigrette or salsa in the fridge in place of bottled dressing",
+  "adventure": "familiar"
+ },
+ "rules": [
+  {
+   "n": 1,
+   "text": "Flavor comes from garlic, herbs, citrus, and a splash of vinegar before anyone reaches for the salt: a squeeze of lemon near the end of cooking makes a dish taste saltier with less, so the shaker stays measured, not poured.",
+   "sha": "95f849c2b5",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 2,
+   "text": "Sauces, dressings, and marinades are homemade, not bottled: more than 70 percent of the sodium most people eat is already hidden in store-bought sauces, packaged mixes, and takeout, so making your own is the biggest lever for staying near the 2,300 milligrams a day the guidelines set as the cap.",
+   "sha": "73f7a75d9d",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 3,
+   "text": "No bacon, sausage, hot dogs, or deli meat: cured and processed meats are among the saltiest, most saturated proteins in the store, so sandwiches get built on canned tuna, salmon, egg, hummus, or chicken instead.",
+   "sha": "d6fd0e7e78",
+   "enforced": true,
+   "constraints": [
+    {
+     "kind": "exclude",
+     "label": "bacon",
+     "minutes": null
+    },
+    {
+     "kind": "exclude",
+     "label": "sausage",
+     "minutes": null
+    },
+    {
+     "kind": "exclude",
+     "label": "hot dogs",
+     "minutes": null
+    },
+    {
+     "kind": "exclude",
+     "label": "deli meat",
+     "minutes": null
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "text": "Everyday proteins are the lean ones: skinless chicken and turkey, fish, beans, and lentils carry most dinners, the American Heart Association's core move of trading saturated fat for leaner choices.",
+   "sha": "4e141c2370",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 5,
+   "text": "Red meat lands a couple of times a month at most, and lean when it does: a trimmed sirloin or pork tenderloin in a modest portion, a supporting player rather than the center of the plate.",
+   "sha": "2c72ccaaf4",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 6,
+   "text": "Oily fish twice a week: salmon, sardines, trout, or mackerel, baked or roasted, for the omega-3s the American Heart Association ties to heart health, and we favor the low-mercury kinds that suit the whole family.",
+   "sha": "0251c0eef7",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 7,
+   "text": "Olive oil is the house cooking fat, with canola or another liquid plant oil for high heat, standing in for butter: trading the saturated fat in butter for unsaturated oil is the fat swap heart research keeps pointing to.",
+   "sha": "44802f2717",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 8,
+   "text": "Whole grains carry the starch, and oats or barley show up most days: about 3 grams a day of their soluble fiber, or beta-glucan, is the amount clinical trials tie to lower LDL cholesterol, and the threshold the FDA sets for its oat-and-barley heart-disease claim.",
+   "sha": "413f885022",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 9,
+   "text": "Beans and lentils land on the table most days: black beans, chickpeas, or a pot of lentil soup bring the soluble fiber and potassium this pattern runs on, and canned beans get a good rinse to wash away up to 40 percent of their sodium.",
+   "sha": "3626558925",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 10,
+   "text": "Vegetables and fruit fill half of every plate, favoring the potassium-rich ones: spinach, sweet potatoes, tomatoes, bananas, and beans help offset sodium, the DASH pattern's quiet second lever after cutting salt.",
+   "sha": "013fff12d6",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 11,
+   "text": "Water and unsweetened tea are the everyday drinks, and fruit does the everyday dessert: keeping added sugar down, which the American Heart Association caps around 6 teaspoons a day for women and 9 for men, is part of the same heart-healthy plate.",
+   "sha": "11ceab6461",
+   "enforced": false,
+   "constraints": []
+  }
+ ],
+ "provenance": {
+  "server": "599dc96",
+  "app": "b55bd8d"
+ }
+}

@@ -1,0 +1,278 @@
+{
+ "key": "expectingMom",
+ "name": "Expecting Mom",
+ "tagline": "Folate + iron rich, safe-fish list, steady snacks",
+ "presets": 17,
+ "info": {
+  "whoFor": "There's a baby on the way, and the whole family eats alongside them. Your prenatal vitamin and care team lead here. The food just backs them up. One shared menu, built to read as good cooking, not a pregnancy diet.",
+  "callouts": [
+   {
+    "icon": "heart",
+    "title": "Keeps the safe-fish list for you",
+    "caption": "Seven high-mercury fish stay off the menu, salmon nights stay on"
+   },
+   {
+    "icon": "leaf",
+    "title": "Builds folate and iron into dinner",
+    "caption": "Lentils, greens, and beef with a vitamin C partner to absorb better"
+   },
+   {
+    "icon": "clock",
+    "title": "Holds energy steady between meals",
+    "caption": "Snacks pair carbs with protein, so the day never spikes and crashes"
+   }
+  ],
+  "whySelect": "Official guidance on pregnancy eating can read like a list of don'ts. We turned it the other way. The FDA fish advisory, the listeria rules, and the published nutrition targets become real dinners: folate and iron cooked in, eggs quietly covering choline, the caffeine math already done, and queasy days planned for instead of powered through. The bans run in the background, so the week on your table just looks like good food.",
+  "slots": [
+   {
+    "key": "snack",
+    "why": "The steady pairs live here, and guidance sizes the extra of pregnancy at a snack, not a second plate."
+   }
+  ]
+ },
+ "maxComplexity": null,
+ "palette": {
+  "cuisines": [
+   "Mediterranean",
+   "Italian-American",
+   "Californian fresh",
+   "Greek",
+   "hearty soups and stews",
+   "Tex-Mex"
+  ],
+  "proteins": [
+   "salmon",
+   "canned salmon or sardines",
+   "cod or another mild white fish",
+   "shrimp",
+   "canned tuna",
+   "chicken thighs",
+   "lean ground beef",
+   "eggs",
+   "lentils",
+   "chickpeas",
+   "black beans",
+   "tofu"
+  ],
+  "grains": [
+   "brown rice",
+   "quinoa",
+   "whole-wheat or chickpea pasta",
+   "farro",
+   "bulgur",
+   "potatoes (Yukon, russet, or sweet)"
+  ],
+  "vegetables": [
+   "spinach",
+   "kale",
+   "broccoli",
+   "asparagus",
+   "bell peppers",
+   "sweet potatoes",
+   "tomatoes",
+   "swiss chard"
+  ],
+  "flavors": [
+   "pesto",
+   "a handful of fresh cilantro, dill, mint, or basil",
+   "smoked paprika",
+   "herbes de Provence",
+   "gremolata",
+   "Dijon mustard"
+  ],
+  "breakfast": [
+   "egg muffin cups or a frittata",
+   "veggie-and-cheese omelets or scrambles",
+   "overnight oats (interesting flavors)",
+   "yogurt parfaits with granola and fruit",
+   "savory grain bowls (oatmeal or quinoa) with an egg"
+  ],
+  "lunch": [
+   "lentil soup with bread",
+   "chickpea and greens salad",
+   "tuna and white-bean plate",
+   "grain bowl with salmon and greens"
+  ],
+  "dinner": [
+   "beef and bean chili with peppers",
+   "salmon with roasted vegetables and rice",
+   "lentil and spinach stew",
+   "chickpea and tomato curry"
+  ],
+  "extras": "steady paired snacks like apple with peanut butter, Greek yogurt with berries and almonds, hummus with veg, or cheese with crackers",
+  "adventure": "familiar"
+ },
+ "rules": [
+  {
+   "n": 1,
+   "text": "Folate-rich food anchors the week: lentils, chickpeas, black beans, spinach, asparagus, broccoli, and oranges keep landing on the plate, and enriched pasta, bread, and breakfast cereal genuinely count too, all of it backing up the prenatal vitamin, which stays the lead on folic acid and is not replaced by food.",
+   "sha": "8ac8c41eaa",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 2,
+   "text": "Iron shows up doubled: beef and bean chili, lentil soups, and spinach sides carry it, and plant-iron mains land with a vitamin C partner in the same meal, bell pepper in the chili, tomato with the lentils, lemon over the greens, because vitamin C meaningfully lifts the iron the body pulls from plants.",
+   "sha": "c6cf46ea5c",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 3,
+   "text": "Eggs keep a standing slot: two cooked-firm eggs carry roughly two-thirds of a day's choline, a nutrient most prenatal vitamins barely include and about nine in ten pregnancies run short on, so vegetable frittatas, egg-fried rice, and eggs on toast stay in steady rotation.",
+   "sha": "765717ae90",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 4,
+   "text": "Fish lands about twice a week from the low-mercury shortlist, salmon, sardines, trout, cod, shrimp, and canned light tuna, working toward the official 8 to 12 ounces, and at least one of those servings is an oily fish like salmon or sardines for the DHA that builds the baby's brain and eyes. Albacore is the exception, one 4-ounce serving that stands alone for its week, and the honest problem to solve is usually too little fish, not too much.",
+   "sha": "e8cb688f2d",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 5,
+   "text": "No shark, swordfish, king mackerel, or marlin; no tilefish, orange roughy, or bigeye tuna. Those seven are the FDA's do-not-eat mercury list, the tilefish meaning the higher-mercury Gulf of Mexico kind, and to stay safe the plan keeps all tilefish off; most other fish is fine, a few like halibut and snapper just cap at one serving a week, and the everyday shortlist above keeps the week safely clear of all of it.",
+   "sha": "8833348883",
+   "enforced": true,
+   "constraints": [
+    {
+     "kind": "exclude",
+     "label": "shark",
+     "minutes": null
+    },
+    {
+     "kind": "exclude",
+     "label": "swordfish",
+     "minutes": null
+    },
+    {
+     "kind": "exclude",
+     "label": "king mackerel",
+     "minutes": null
+    },
+    {
+     "kind": "exclude",
+     "label": "marlin",
+     "minutes": null
+    },
+    {
+     "kind": "exclude",
+     "label": "tilefish",
+     "minutes": null
+    },
+    {
+     "kind": "exclude",
+     "label": "orange roughy",
+     "minutes": null
+    },
+    {
+     "kind": "exclude",
+     "label": "bigeye tuna",
+     "minutes": null
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "text": "Meat, poultry, fish, and eggs arrive fully cooked and checked by thermometer rather than color: whole cuts to 145°F with a rest, ground meat to 160°F, all poultry to 165°F, fish to 145°F, and eggs until yolks and whites are both set firm.",
+   "sha": "98fa00ea6a",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 7,
+   "text": "Deli meat, hot dogs, and cured meats like prosciutto, salami, and chorizo show up steaming hot, heated through to 165°F just before serving, and refrigerated smoked salmon follows the same rule, cooked into a hot chowder or bake rather than laid cold over a bagel; raw fish, raw oysters, raw sprouts of any kind, premade deli salads from the cold case, and refrigerated pate all wait until after the due date.",
+   "sha": "4c218639f8",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 8,
+   "text": "Sushi nights run on cooked and vegetable rolls: shrimp tempura, eel, California with cooked crab, avocado and cucumber, while the raw-fish rolls wait until after the due date.",
+   "sha": "b395274fe1",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 9,
+   "text": "Dairy pulls double duty, about three servings a day working toward the 1,000 mg of calcium pregnancy needs while also covering the iodine many prenatals skip, and it all keeps to the pasteurized side of the aisle: hard cheeses are always fine, soft ones like brie and feta join in when the label says pasteurized, queso fresco styles show up only bubbling in a cooked dish, and unpasteurized milk, cheese, juice, or cider stays out of the cart.",
+   "sha": "59ca62403a",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 10,
+   "text": "No alcohol in any recipe, wine, beer, sake, and mirin included, even as cooking ingredients; pan sauces and stews lean on broth, stock, and lemon instead, and official guidance draws this line at zero.",
+   "sha": "450e2eec79",
+   "enforced": true,
+   "constraints": [
+    {
+     "kind": "exclude",
+     "label": "alcohol",
+     "minutes": null
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "text": "No liver in any form, pate, liver sausage, and cod liver oil included; its retinol runs too high for pregnancy, and lentils, beef, and leafy greens cover the folate and iron it would have brought.",
+   "sha": "a2835fc6f0",
+   "enforced": true,
+   "constraints": [
+    {
+     "kind": "exclude",
+     "label": "liver",
+     "minutes": null
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "text": "Snacks come steady and paired, carbohydrate plus protein or fat every time: apple with peanut butter, Greek yogurt with berries and almonds, hummus with pepper strips, cheese with wholegrain crackers, a hard-boiled egg with fruit, the pairing keeps energy level instead of spiking and crashing.",
+   "sha": "a1096d6d48",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 13,
+   "text": "Caffeine gets counted against the official 200 mg a day, roughly one 12-ounce coffee or a couple of mugs of tea, and coffee or tea sits about an hour clear of iron-rich meals, since sipping them with the meal noticeably cuts the iron the body pulls from plants and putting an hour between them recovers much of it.",
+   "sha": "6ac36812c6",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 14,
+   "text": "Queasy stretches are planned for whenever they show up: dry crackers or toast within arm's reach, small plates every couple of hours so the stomach is never left empty, cold meal options for days when cooking smells turn, ginger tea on standby, and any protein that suddenly reads wrong swaps to beans, lentils, tofu, or Greek yogurt.",
+   "sha": "31c61cb9af",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 15,
+   "text": "Later on, when heartburn sets in, dinners come earlier and lighter, split into smaller plates, and ease off the classic triggers on the nights it flares: fried and very fatty foods, a heavy tomato sauce, citrus, or too much at once close to bed.",
+   "sha": "6e12bfd68b",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 16,
+   "text": "Fiber climbs gently toward the 28 g a day pregnancy asks for, oats, wholegrain bread, beans, pears, berries, and always travels with real hydration, 8 to 12 cups of water across the day, since fiber only does its job with fluid behind it.",
+   "sha": "773ac76cd7",
+   "enforced": false,
+   "constraints": []
+  },
+  {
+   "n": 17,
+   "text": "Eating for two is measured in snacks, not second dinners: no extra in the first trimester, then roughly one small snack a day in the second and up to two by the third, so plates stay normal-sized, real hunger gets met with a steady snack, and the whole family eats the same meals at their own appetite.",
+   "sha": "8105537e1d",
+   "enforced": false,
+   "constraints": []
+  }
+ ],
+ "provenance": {
+  "server": "599dc96",
+  "app": "b55bd8d"
+ }
+}
