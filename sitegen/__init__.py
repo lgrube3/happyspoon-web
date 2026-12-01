@@ -46,12 +46,13 @@ WORD_FLOOR = {"guide": 1200, "switch": 700, "feature": 600, "page": 250, "hub": 
 # `allow_claims: [word]`.
 CLAIM_WORDS = ["prevents", "prevent", "cures", "cure", "reverses", "reverse", "treats", "heals"]
 
+# Evidence labels: (chip text, one-line meaning for the legend).
 STRENGTH = {
-    "trial": "Randomized trial",
-    "guideline": "Official guidance or the trial's own checklist",
-    "cohort": "Observational studies",
-    "tradition": "Traditional practice",
-    "practice": "Our own practical rule",
+    "trial": ("Randomized trial", "People were assigned a diet at random and followed. The strongest kind of evidence."),
+    "guideline": ("Guidance or trial checklist", "Advice from a health body, or the checklist a trial used to score the diet."),
+    "cohort": ("Observational studies", "Shows that two things go together. It cannot show that one caused the other."),
+    "tradition": ("Traditional practice", "How the food is traditionally cooked and eaten. No study behind it."),
+    "practice": ("Our own rule", "A practical choice by the HappySpoon team. No study behind it."),
 }
 PROFILES = os.path.join(ROOT, "data", "generated", "profiles")
 SOURCES = os.path.join(ROOT, "data", "sources")
@@ -97,17 +98,41 @@ def _guide(meta, path):
         cited = re.findall(r"\[@([a-z0-9-]+)\]", g.get("evidence", "") + g.get("unverified", ""))
         if g.get("strength") in ("trial", "guideline", "cohort") and not cited:
             problems.append(f"rule {rule['n']}: {g['strength']} evidence with no source")
-        tag = ("Checked in code", "enforced") if rule["enforced"] else ("Guidance to the planner", "guidance")
+        if not g.get("short"):
+            problems.append(f"rule {rule['n']} has no short summary line")
+        label = STRENGTH.get(g.get("strength"), ("", ""))[0]
+        code = '<span class="tag enforced">Checked in code</span>' if rule["enforced"] else ""
         unv = f'<p class="unverified"><strong>Not re-checked:</strong> {cite(g["unverified"])}</p>' if g.get("unverified") else ""
+        # Closed by default: the page scans as a list of one-line rules, and
+        # the exact wording and evidence are one tap away (and still in the
+        # markup for anything reading the page without opening them).
         items.append(
-            f'<li id="rule-{rule["n"]}"><p class="rule">{html.escape(rule["text"], quote=False)}</p>'
-            f'<p class="tags"><span class="tag {tag[1]}">{tag[0]}</span>'
-            f'<span class="tag basis">{STRENGTH.get(g.get("strength"), "")}</span></p>'
-            f'<p class="why">{cite(g.get("evidence", ""))}</p>{unv}</li>'
+            f'<li id="rule-{rule["n"]}"><details><summary><span class="num">{rule["n"]}</span>'
+            f'<span class="head"><span class="short">{html.escape(g.get("short", ""), quote=False)}</span>'
+            f'<span class="chips">{code}<span class="tag basis">{label}</span></span></span></summary>'
+            f'<div class="more"><p class="label">Exact wording the planner gets</p>'
+            f'<p class="rule">{html.escape(rule["text"], quote=False)}</p>'
+            f'<p class="label">Evidence</p><p class="why">{cite(g.get("evidence", ""))}</p>{unv}</div></details></li>'
         )
     if len(by_n) != len(prof["rules"]):
         problems.append(f"{len(by_n)} evidence entries for {len(prof['rules'])} rules")
-    claims = "".join(f"<li>{cite(c)}</li>" for c in meta.get("claims_we_do_not_make") or [])
+    total = len(prof["rules"])
+    in_code = sum(1 for r in prof["rules"] if r["enforced"])
+    if in_code:
+        note = (f"{in_code} of the {total} rules are checked in code after a plan is made, and are marked below. "
+                "The rest are guidance to the planner, so a given week may not hit every number.")
+    else:
+        note = (f"All {total} rules are guidance to the planner, not hard limits, "
+                "so a given week may not hit every number.")
+    used = [k for k in STRENGTH if any(r.get("strength") == k for r in by_n.values())]
+    legend = "".join(f"<li><strong>{STRENGTH[k][0]}.</strong> {STRENGTH[k][1]}</li>" for k in used)
+
+    def claim(c):
+        # "claim" is the line a reader scans; "why" is the reason, with sources
+        if isinstance(c, dict):
+            return f'<li><strong>{cite(c["claim"])}</strong> {cite(c.get("why", ""))}</li>'
+        return f"<li>{cite(c)}</li>"
+    claims = "".join(claim(c) for c in meta.get("claims_we_do_not_make") or [])
     src_items = []
     for i, sid in enumerate(order, start=1):
         src = sources[sid]
@@ -122,7 +147,10 @@ def _guide(meta, path):
     if unused:
         problems.append("sources never cited: " + ", ".join(unused))
     return {
-        "[[rules]]": '<ol class="rules">' + "".join(items) + "</ol>",
+        "[[rules]]": (f'<p class="rules-note">{note}</p>'
+                      '<details class="legend"><summary>What the evidence labels mean</summary>'
+                      f"<ul>{legend}</ul></details>"
+                      '<ol class="rules">' + "".join(items) + "</ol>"),
         "[[claims]]": '<ul class="claims">' + claims + "</ul>",
         "[[sources]]": '<ol class="sources">' + "".join(src_items) + "</ol>",
     }, problems, files, prof
