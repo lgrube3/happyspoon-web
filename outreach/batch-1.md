@@ -16,37 +16,26 @@ Ground rules that apply to every email here:
 
 ## 1. The Yummy Bowl and Parent Intel (same author, same list)
 
+**Status: already sent by Lucas (his own wording). Do not send a first email again.**
+
+Follow-up, to send about a week after the original if there is no reply. It
+adds the one thing the first email likely did not have: Mealime's closure.
+
 **To:** julia@theyummybowl.com
-**Subject:** Your meal planning apps article (and a heads up about Mealime)
+**Subject:** Re: (reply on the original thread)
 
-Hello Julia! I am the Founder of HappySpoon and thought I'd reach out since you
-put together such a great article here:
-https://theyummybowl.com/i-tried-the-best-meal-planning-appsthese-are-my-favorites/
+Hello Julia! Just following up on my note about HappySpoon, with one thing I
+thought you'd want to know either way: Mealime, number 4 in your article, shut
+down on October 21. Their notice is here: https://www.mealime.com/closing
 
-First, a quick heads up in case you haven't seen it: Mealime, your number 4,
-shut down on October 21. Their notice is here: https://www.mealime.com/closing
+If you end up updating the list, I'd love for you to try HappySpoon as a
+replacement, and I'm happy to give you HappySpoon+ for free so you can test
+everything. No strings attached. Here's an honest comparison with Mealime,
+including what we don't do: https://happyspoonapp.com/switch/mealime
 
-My wife and I built HappySpoon, and reading what you look for in a meal planner
-felt like reading our own checklist. Meals the whole family will eat? A grocery
-list you can share with your partner? Simple enough to stick with? That is
-exactly what we set out to make. It generates a week's worth of breakfasts,
-lunches and dinners for your family based on your exact rules, with the help of
-AI. And best of all, anyone in your household can collaborate with real-time
-updates. Someone change a meal? Someone grab an ingredient at the store? All
-instant.
+Either way, thanks for the great article, and I won't keep filling your inbox!
 
-But the goal was simplicity. 1 click and the week is planned.
-
-I'd love for you to try it, and I'm happy to give you HappySpoon+ for free so
-you can test everything. No strings attached. If it earns a spot next time you
-update the article, wonderful, and if not, no hard feelings at all. I also wrote
-up an honest comparison with Mealime, including what we don't do:
-https://happyspoonapp.com/switch/mealime
-
-Anyways, I know I'm contacting you out of the blue, but I love your content and
-wanted to say hello. It's a small team: just my wife and me.
-
-Thanks and all the best!
+All the best,
 
 Lucas Gruber
 Founder, HappySpoon
