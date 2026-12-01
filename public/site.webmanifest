@@ -1,0 +1,20 @@
+{
+ "name": "HappySpoon meal planner",
+ "short_name": "HappySpoon",
+ "start_url": "/",
+ "display": "browser",
+ "background_color": "#F4F0E6",
+ "theme_color": "#0E3B31",
+ "icons": [
+  {
+   "src": "/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/icon.png",
+   "sizes": "1024x1024",
+   "type": "image/png"
+  }
+ ]
+}

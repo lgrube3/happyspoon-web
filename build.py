@@ -280,7 +280,24 @@ template = template.replace(
 # invisible for the queries it should rank for. One natural mention each.
 template = template.replace(
     "One weekly plan, built around your household's goals. Breakfast, lunch, dinner, and the shopping list. Done.",
-    "One weekly meal plan, built around your family's goals. Breakfast, lunch, dinner, and the grocery list. Done.",
+    "HappySpoon is a meal planner app for iPhone and Android. It plans your household's whole week, "
+    "breakfast, lunch, and dinner, around your family's goals and rules, then builds one shared grocery list.",
+)
+# The h1 said only "Every meal, handled." — nothing a search engine or an AI
+# index (which keeps the title + ~200 chars from the h1) can file under a
+# category. The eyebrow line moves INSIDE the h1, restyled identically, so the
+# design is unchanged and the heading now names what this is.
+EYEBROW_OLD = ('<div style="font-family:\'Plus Jakarta Sans\',sans-serif; font-weight:600; font-size:13px; '
+               'letter-spacing:2px; text-transform:uppercase; color:#1C7A66; margin-bottom:22px;">Weekly meal planning</div>')
+H1_OPEN = ('<h1 style="font-family:\'Bricolage Grotesque\',sans-serif; font-weight:800; font-size:clamp(52px,7vw,88px); '
+           'line-height:0.98; letter-spacing:-2px; margin:0;">')
+assert EYEBROW_OLD in template and H1_OPEN in template, "hero markup changed in the bundle"
+template = template.replace(EYEBROW_OLD, "")
+template = template.replace(
+    H1_OPEN,
+    H1_OPEN + '<span style="display:block; font-family:\'Plus Jakarta Sans\',sans-serif; font-weight:600; font-size:13px; '
+    'line-height:1.4; letter-spacing:2px; text-transform:uppercase; color:#1C7A66; margin-bottom:22px;">'
+    'Meal planner app for families and couples</span>',
 )
 template = template.replace(">Simple by design.</h2>", ">Meal planning, simple by design.</h2>")
 template = template.replace(">Made for the household.</h2>", ">A meal planner made for the whole family.</h2>")
@@ -302,8 +319,16 @@ FAQS = [
      "phone in real time."),
     ("Is HappySpoon free?",
      "HappySpoon is free to download on the App Store and Google Play. Planning your weeks by "
-     "hand is free forever, and AI planning is free to try — HappySpoon+ unlocks ongoing "
-     "AI-planned weeks."),
+     "hand is free forever, and your first two weeks of AI planning are free. After that, "
+     "HappySpoon+ keeps the AI planning going for $5.99 a month or $49.99 a year, and one "
+     "subscription covers everyone in your household."),
+    ("What comes with the plan besides dinner ideas?",
+     "Portions sized for the adults and kids at your table, batch nights that cook once and "
+     "cover two meals, optional school lunchboxes and snacks, a grocery list sorted by store "
+     "aisle, and a one-page week you can print for the fridge. No ads and no tracking."),
+    ("Is HappySpoon the same as Happy Spoons?",
+     "No. HappySpoon is a meal planning app made by taplove designs. It is not affiliated "
+     "with the Happy Spoons meal program in New York or with any food delivery service."),
     ("What makes HappySpoon different from other meal planning apps?",
      "Most meal planning apps hand you recipes and leave the deciding to you. HappySpoon "
      "decides — one plan for the whole week that already fits your rules, your goals, and your "
@@ -359,7 +384,7 @@ LD = json.dumps({
          "sameAs": [APP_STORE_URL, PLAY_STORE_URL]},
         # WebSite node = Google's preferred signal for the site name shown in SERPs
         {"@type": "WebSite", "@id": f"{SITE}/#website", "url": f"{SITE}/",
-         "name": "HappySpoon", "alternateName": "HappySpoon App",
+         "name": "HappySpoon", "alternateName": ["HappySpoon App", "HappySpoon meal planner", "happyspoonapp.com"],
          "inLanguage": "en-US", "publisher": {"@id": f"{SITE}/#org"}},
         # WebPage ties the URL to the site + the entity it's about, so the
         # canonical, the FAQ, and the app aren't three unrelated islands
@@ -384,14 +409,7 @@ LD = json.dumps({
              "Shared plan across every phone in the family",
          ],
          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}},
-        # the same Q&A that renders as visible prose — never schema-only
-        {"@type": "FAQPage", "@id": f"{SITE}/#faq",
-         "isPartOf": {"@id": f"{SITE}/#webpage"},
-         "mainEntity": [
-             {"@type": "Question", "name": q,
-              "acceptedAnswer": {"@type": "Answer", "text": a}}
-             for q, a in FAQS
-         ]},
+
     ],
 }, separators=(",", ":"))
 
@@ -416,8 +434,10 @@ head = f"""<title>{TITLE}</title>
 <meta name="twitter:description" content="{DESC}">
 <meta name="twitter:image" content="{OG_IMAGE}">
 <meta name="twitter:image:alt" content="HappySpoon — Every meal, handled.">
-<link rel="icon" type="image/png" href="/icon.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
 <link rel="apple-touch-icon" href="/icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#0E3B31">
 <meta name="apple-itunes-app" content="app-id={APP_STORE_ID}">
 <style>
@@ -690,7 +710,36 @@ for name, markup in PAGES.items():
     open(os.path.join(OUT, name), "w").write(markup)
 
 # ── 8. robots + sitemap ──────────────────────────────────────────────────────
-open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
+# Everything is open, to every crawler — search, AI search, and AI training
+# alike (Google-Extended also governs grounding in the Gemini app). The named
+# groups are redundant with `*`; they exist so the intent survives a future
+# edit and so anyone auditing the file sees the answer for their bot.
+AI_AGENTS = ["OAI-SearchBot", "GPTBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User",
+             "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot-Extended",
+             "Meta-ExternalAgent", "Amazonbot", "CCBot"]
+open(os.path.join(OUT, "robots.txt"), "w").write(
+    "User-agent: *\nAllow: /\n\n"
+    + "".join(f"User-agent: {a}\n" for a in AI_AGENTS) + "Allow: /\n\n"
+    + f"Sitemap: {SITE}/sitemap.xml\n"
+)
+
+# ── 8b. favicon + manifest ───────────────────────────────────────────────────
+# Google wants a square favicon in a multiple of 48px, PNG or ICO (SVG is not
+# on its supported list); browsers and feed readers still ask for /favicon.ico.
+try:
+    from PIL import Image
+    icon = Image.open(os.path.join(OUT, "icon.png")).convert("RGBA")
+    icon.resize((96, 96), Image.LANCZOS).save(os.path.join(OUT, "favicon-96.png"), optimize=True)
+    icon.resize((192, 192), Image.LANCZOS).save(os.path.join(OUT, "icon-192.png"), optimize=True)
+    icon.resize((48, 48), Image.LANCZOS).save(os.path.join(OUT, "favicon.ico"), sizes=[(48, 48), (32, 32), (16, 16)])
+except ImportError:
+    print("! Pillow not installed — favicons not regenerated (pip install -r requirements.txt)")
+open(os.path.join(OUT, "site.webmanifest"), "w").write(json.dumps({
+    "name": "HappySpoon meal planner", "short_name": "HappySpoon", "start_url": "/",
+    "display": "browser", "background_color": "#F4F0E6", "theme_color": "#0E3B31",
+    "icons": [{"src": "/icon-192.png", "sizes": "192x192", "type": "image/png"},
+              {"src": "/icon.png", "sizes": "1024x1024", "type": "image/png"}],
+}, indent=1) + "\n")
 
 def lastmod(generated_file):
     """Truthful <lastmod>: if the generated bytes match what is committed (at
