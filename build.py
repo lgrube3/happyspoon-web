@@ -239,7 +239,14 @@ template = re.sub(
 )
 
 # ── 5. links: legal + store CTAs (both stores live) ─────────────────────────
-template = template.replace('<a href="#" style="color:#7A897F;">Privacy</a>', '<a href="/privacy" style="color:#7A897F;">Privacy</a>')
+# the landing footer also carries the content pages, so every one of them is
+# one click from the home page
+template = template.replace(
+    '<a href="#" style="color:#7A897F;">Privacy</a>',
+    '<a href="/pricing" style="color:#7A897F;">Pricing</a>'
+    '<a href="/switch/mealime" style="color:#7A897F;">Mealime alternative</a>'
+    '<a href="/switch/ollie" style="color:#7A897F;">Ollie alternative</a>'
+    '<a href="/privacy" style="color:#7A897F;">Privacy</a>')
 template = template.replace('<a href="#" style="color:#7A897F;">Terms</a>', '<a href="/terms" style="color:#7A897F;">Terms</a>')
 template = template.replace('<a href="#" style="color:#7A897F;">Contact</a>', '<a href="mailto:hello@happyspoonapp.com" style="color:#7A897F;">Contact</a>')
 # Both stores are live — every badge and the lime CTA link out.
@@ -588,6 +595,19 @@ PAGES = {
     "terms.html": legal_page("terms", "Terms of Service", terms_body),
     "404.html": not_found,
 }
+LEGACY = set(PAGES)  # built by the bundle surgery above; everything else comes from content/
+
+# ── 7a. content pages (sitegen) ──────────────────────────────────────────────
+import sitegen
+
+CONTENT_PAGES = sitegen.load()
+PAGES.update(sitegen.render(CONTENT_PAGES, {
+    "SITE": SITE, "ROBOTS": ROBOTS, "PRELOAD": PRELOAD, "OG_IMAGE": OG_IMAGE,
+    "APP_STORE_ID": APP_STORE_ID, "MARK": make_mark(30, "pine"),
+    "BADGES": store_badges("#F4F0E6", "#0E3B31", "#7A897F"),
+    "FOOTER": [{"url": q["url"], "label": q["footer"]} for q in CONTENT_PAGES if q.get("footer")],
+}))
+SITE_CSS = sitegen.stylesheet(FONT_CSS)  # font uuids still placeholders
 
 # ── 7c. fonts: subset → content-hash → write → preload ───────────────────────
 # Three things happen here, in this order for a reason:
@@ -612,9 +632,20 @@ def page_text(markup):
     return html.unescape(re.sub(r"<[^>]+>", " ", body))
 
 
-corpus = set(GLYPH_EXTRAS) | {chr(c) for c in range(0x20, 0x7F)}
-for markup in PAGES.values():
-    corpus |= set(page_text(markup))
+# The corpus is the landing/legal pages' text plus a FIXED set for everything
+# written in content/. If content could widen it, one new character in one
+# article would re-hash every font and rewrite every page that links them. A
+# content page that needs a glyph outside the set fails the build instead; add
+# it to CONTENT_CHARSET deliberately.
+CONTENT_CHARSET = "éèêëáàâäíîïóôöúûüñçÉ½¼¾$€£%&+=#@*/\\|<>[]{}~^_`"
+corpus = set(GLYPH_EXTRAS) | set(CONTENT_CHARSET) | {chr(c) for c in range(0x20, 0x7F)}
+for name, markup in PAGES.items():
+    if name in LEGACY:
+        corpus |= set(page_text(markup))
+for name, markup in PAGES.items():
+    if name not in LEGACY:
+        stray = {c for c in page_text(markup) if c.isprintable() and c not in corpus}
+        assert not stray, f"{name}: characters outside the font charset: {sorted(stray)}"
 corpus = "".join(sorted(c for c in corpus if c.isprintable()))
 
 try:
@@ -698,15 +729,31 @@ def uses_face(markup, family, style):
     return any(f"font-style:{style}" in d for d in decls)
 
 
+for uuid, url in font_urls.items():
+    SITE_CSS = SITE_CSS.replace(uuid, url)
+CSS_NAME = sitegen.css_name(SITE_CSS)
+assetdir = os.path.join(OUT, "assets")
+os.makedirs(assetdir, exist_ok=True)
+open(os.path.join(assetdir, CSS_NAME), "w").write(SITE_CSS)
+for stale in os.listdir(assetdir):
+    if stale.startswith("site.") and stale.endswith(".css") and stale != CSS_NAME:
+        os.remove(os.path.join(assetdir, stale))
+
+# content pages style by class from the shared sheet, so uses_face (which
+# reads inline declarations) can't see what they render: they always set
+# Bricolage headings over Plus Jakarta body, never the italic accent
+CONTENT_FACES = {("Bricolage Grotesque", "normal"), ("Plus Jakarta Sans", "normal")}
 for name, markup in PAGES.items():
     preload = "\n".join(
         f'<link rel="preload" href="{font_urls[src]}" as="font" type="font/woff2" crossorigin>'
-        for src, (family, style) in LATIN_FACES.items() if uses_face(markup, family, style)
+        for src, (family, style) in LATIN_FACES.items()
+        if (uses_face(markup, family, style) if name in LEGACY else (family, style) in CONTENT_FACES)
     )
     for uuid, url in font_urls.items():
         markup = markup.replace(uuid, url)
-    markup = markup.replace(PRELOAD, preload)
+    markup = markup.replace(PRELOAD, preload).replace("/assets/site.css", "/assets/" + CSS_NAME)
     PAGES[name] = markup
+    os.makedirs(os.path.dirname(os.path.join(OUT, name)), exist_ok=True)
     open(os.path.join(OUT, name), "w").write(markup)
 
 # ── 8. robots + sitemap ──────────────────────────────────────────────────────
@@ -763,6 +810,9 @@ urls = ""
 for p, f in {"/": "index.html", "/privacy": "privacy.html", "/terms": "terms.html"}.items():
     lm = lastmod(f)
     urls += f"<url><loc>{SITE}{p}</loc>" + (f"<lastmod>{lm}</lastmod>" if lm else "") + "</url>"
+for q in CONTENT_PAGES:
+    if q.get("index", True):
+        urls += f'<url><loc>{SITE}{q["url"]}</loc><lastmod>{q["updated"]}</lastmod></url>'
 open(os.path.join(OUT, "sitemap.xml"), "w").write(
     f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n'
 )
@@ -787,11 +837,12 @@ for page, markup in PAGES.items():
     tag = page[:-5]
     if markup.count("<title>") != 1:
         problems.append(f"{tag}: missing/duplicate <title>")
-    if page != "404.html" and markup.count('rel="canonical"') != 1:
+    indexable = page != "404.html" and (page in LEGACY or next(q for q in CONTENT_PAGES if q["file"] == page).get("index", True))
+    if indexable and markup.count('rel="canonical"') != 1:
         problems.append(f"{tag}: missing/duplicate canonical")
-    if page == "404.html" and "noindex" not in markup:
-        problems.append("404: not noindexed")
-    if page != "404.html" and "noindex" in markup:
+    if not indexable and "noindex" not in markup:
+        problems.append(f"{tag}: not noindexed")
+    if indexable and "noindex" in markup:
         problems.append(f"{tag}: noindex on an indexable page")
     if "<!--FONT-PRELOAD-->" in markup:
         problems.append(f"{tag}: font preload placeholder not resolved")
@@ -803,6 +854,9 @@ for page, markup in PAGES.items():
     for url in re.findall(r'href="(/fonts/[^"]+)"', markup) + re.findall(r'url\("(/fonts/[^"]+)"', markup):
         if not os.path.exists(os.path.join(OUT, url.lstrip("/"))):
             problems.append(f"{tag}: dangling font {url}")
+
+ALL_URLS = {"/", "/privacy", "/terms"} | {q["url"] for q in CONTENT_PAGES}
+problems += sitegen.check(CONTENT_PAGES, PAGES, ALL_URLS)
 
 # every FAQ answer must exist as visible prose, not schema-only (Google calls
 # schema without matching on-page content spam)

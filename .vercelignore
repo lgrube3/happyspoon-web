@@ -4,3 +4,7 @@ README.md
 requirements.txt
 .venv
 assets_src
+sitegen
+templates
+content
+data

@@ -1,0 +1,202 @@
+"""Content pages for happyspoonapp.com.
+
+build.py owns the landing page (design-bundle surgery), the fonts, and the
+write loop. This package turns `content/**/*.md` into finished page markup and
+hands it back, plus the facts build.py needs to file each page in the sitemap
+and to check it.
+
+A content file is Markdown with YAML front matter:
+
+    ---
+    type: page            # page | switch | feature | guide | hub
+    title: "..."          # <title>, 60 chars max, unique
+    description: "..."    # meta description, 70-155 chars, unique
+    h1: "..."
+    index: true           # false -> noindex, left out of the sitemap
+    ---
+
+The URL is the file's path under content/ without the extension
+(content/switch/mealime.md -> /switch/mealime). It is permanent: renaming a
+file moves a page.
+"""
+import datetime
+import hashlib
+import html
+import json
+import os
+import re
+import subprocess
+
+import yaml
+from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
+from markdown_it import MarkdownIt
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CONTENT = os.path.join(ROOT, "content")
+TEMPLATES = os.path.join(ROOT, "templates")
+CSS_SRC = os.path.join(ROOT, "assets_src", "css", "site.css")
+
+# Minimum visible words in the page body, by type. Thin pages are what the
+# 2025-26 Google updates removed; a page that cannot clear its floor is not
+# ready to publish.
+WORD_FLOOR = {"guide": 1200, "switch": 700, "feature": 600, "page": 250, "hub": 150}
+
+# Words that turn food guidance into a medical promise. A page that needs one
+# quotes its source instead and opts out per line with front matter
+# `allow_claims: [word]`.
+CLAIM_WORDS = ["prevents", "prevent", "cures", "cure", "reverses", "reverse", "treats", "heals"]
+
+FRONT = re.compile(r"\A---\n(.*?)\n---\n(.*)\Z", re.S)
+_md = MarkdownIt("commonmark", {"html": False, "typographer": False}).enable("table")
+
+
+def _git_date(path):
+    """Date of the last commit that touched this source file; today if it has
+    uncommitted changes or is new. This is the page's one 'updated' date: the
+    visible line, dateModified, and sitemap lastmod all come from here, so they
+    can never disagree and never move unless the content did."""
+    def git(*args):
+        return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    rel = os.path.relpath(path, ROOT)
+    try:
+        if git("status", "--porcelain", "--", rel):
+            return datetime.date.today().isoformat()
+        return git("log", "-1", "--format=%cs", "--", rel) or datetime.date.today().isoformat()
+    except OSError:
+        return datetime.date.today().isoformat()
+
+
+def _text(markup):
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", markup))).strip()
+
+
+def load():
+    """Every content file as a dict, sorted by URL."""
+    pages = []
+    for base, _dirs, files in os.walk(CONTENT):
+        for name in sorted(files):
+            if not name.endswith(".md"):
+                continue
+            path = os.path.join(base, name)
+            m = FRONT.match(open(path, encoding="utf-8").read())
+            assert m, f"{path}: missing front matter"
+            meta = yaml.safe_load(m.group(1)) or {}
+            slug = os.path.relpath(path, CONTENT)[:-3].replace(os.sep, "/")
+            if slug.endswith("/index"):
+                slug = slug[: -len("/index")]
+            body_html = _md.render(m.group(2))
+            pages.append({
+                **meta,
+                "slug": slug,
+                "url": "/" + slug,
+                "file": slug + ".html",
+                "source": path,
+                "updated": _git_date(path),
+                "body_html": body_html,
+                "words": len(_text(body_html).split()),
+            })
+    return sorted(pages, key=lambda p: p["url"])
+
+
+def stylesheet(font_css):
+    """(filename, bytes) for the one shared stylesheet. Content-hashed so it
+    can be cached for a year; font uuids are still placeholders here and
+    build.py swaps them for hashed font URLs before writing."""
+    css = font_css + "\n" + open(CSS_SRC, encoding="utf-8").read()
+    return css
+
+
+def css_name(final_css):
+    return "site." + hashlib.sha256(final_css.encode()).hexdigest()[:12] + ".css"
+
+
+def render(pages, ctx):
+    """{output file: markup}. ctx carries what only build.py knows: SITE, the
+    store URLs, the brand mark, the store badges, the robots meta and the
+    preload placeholder."""
+    env = Environment(
+        loader=FileSystemLoader(TEMPLATES),
+        autoescape=select_autoescape(["html", "j2"]),
+        undefined=StrictUndefined,
+        trim_blocks=True,
+        lstrip_blocks=True,
+    )
+    tpl = env.get_template("page.html.j2")
+    nav = [p for p in pages if p.get("nav")]
+    out = {}
+    for p in pages:
+        crumbs = [{"@type": "ListItem", "position": 1, "name": "HappySpoon", "item": ctx["SITE"] + "/"}]
+        parts = p["slug"].split("/")
+        for i, part in enumerate(parts[:-1], start=2):
+            parent = next((q for q in pages if q["slug"] == "/".join(parts[: i - 1])), None)
+            if parent:
+                crumbs.append({"@type": "ListItem", "position": len(crumbs) + 1,
+                               "name": parent.get("crumb", parent["h1"]), "item": ctx["SITE"] + parent["url"]})
+        crumbs.append({"@type": "ListItem", "position": len(crumbs) + 1, "name": p.get("crumb", p["h1"])})
+        ld = {
+            "@context": "https://schema.org",
+            "@graph": [
+                {"@type": "Article" if p["type"] in ("guide", "switch") else "WebPage",
+                 "@id": f'{ctx["SITE"]}{p["url"]}#page', "url": ctx["SITE"] + p["url"],
+                 **({"headline": p["h1"]} if p["type"] in ("guide", "switch") else {"name": p["title"]}),
+                 "description": p["description"], "inLanguage": "en-US",
+                 "dateModified": p["updated"],
+                 **({"datePublished": str(p["published"])} if p.get("published") else {}),
+                 "isPartOf": {"@id": ctx["SITE"] + "/#website"},
+                 "publisher": {"@id": ctx["SITE"] + "/#org"},
+                 **({"author": {"@id": ctx["SITE"] + "/#org"}} if p["type"] in ("guide", "switch") else {})},
+                {"@type": "BreadcrumbList", "itemListElement": crumbs},
+            ],
+        }
+        out[p["file"]] = tpl.render(
+            p=p, nav=nav, ctx=ctx,
+            updated_human=datetime.date.fromisoformat(p["updated"]).strftime("%B %-d, %Y"),
+            ld=json.dumps(ld, separators=(",", ":")),
+        )
+    return out
+
+
+def check(pages, rendered, all_urls):
+    """Problems as strings; empty means publishable. all_urls is every clean
+    URL the site serves, for the internal-link check."""
+    problems = []
+    seen = {}
+    for field in ("title", "description", "h1"):
+        for p in pages:
+            key = (field, p[field].strip().lower())
+            if key in seen:
+                problems.append(f'{p["url"]}: duplicate {field} (also {seen[key]})')
+            seen[key] = p["url"]
+    inbound = {p["url"]: 0 for p in pages}
+    for p in pages:
+        tag = p["url"]
+        if len(p["title"]) > 60:
+            problems.append(f"{tag}: title is {len(p['title'])} chars (max 60)")
+        if not 70 <= len(p["description"]) <= 155:
+            problems.append(f"{tag}: description is {len(p['description'])} chars (70-155)")
+        floor = WORD_FLOOR[p["type"]]
+        if p.get("index", True) and p["words"] < floor:
+            problems.append(f"{tag}: {p['words']} words, floor for {p['type']} is {floor}")
+        text = _text(p["body_html"]).lower()
+        allowed = set(p.get("allow_claims") or [])
+        for w in CLAIM_WORDS:
+            if w not in allowed and re.search(rf"\b{w}\b", text):
+                problems.append(f"{tag}: claim word '{w}' in body")
+        if "—" in p["body_html"] or "—" in p["h1"]:
+            problems.append(f"{tag}: em dash in copy (house style: use a colon, comma or period)")
+        markup = rendered[p["file"]]
+        if re.search(r"<script(?![^>]*application/ld\+json)(?![^>]*\bsrc=)", markup):
+            problems.append(f"{tag}: inline script (CSP forbids it)")
+        for href in re.findall(r'href="(/[^"#?]*)', markup):
+            if href.endswith(".html") or (href != "/" and href.endswith("/")):
+                problems.append(f"{tag}: link {href} is not a clean URL")
+            elif href not in all_urls and not href.startswith(("/assets/", "/fonts/")) and "." not in href.rsplit("/", 1)[-1]:
+                problems.append(f"{tag}: broken internal link {href}")
+        for href in set(re.findall(r'href="(/[^"#?]*)', p["body_html"])):
+            if href in inbound and href != p["url"]:
+                inbound[href] += 1
+    for url, n in inbound.items():
+        page = next(p for p in pages if p["url"] == url)
+        if page.get("index", True) and n == 0 and not page.get("nav") and not page.get("footer"):
+            problems.append(f"{url}: orphan (no other page links to it in its body)")
+    return problems

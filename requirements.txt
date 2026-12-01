@@ -1,3 +1,6 @@
 fonttools==4.63.0
 brotli==1.2.0
 Pillow==11.3.0
+Jinja2==3.1.6
+markdown-it-py==4.0.0
+PyYAML==6.0.3

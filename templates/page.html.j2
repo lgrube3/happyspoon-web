@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ p.title }}</title>
+<meta name="description" content="{{ p.description }}">
+{% if p.index is not defined or p.index %}
+<link rel="canonical" href="{{ ctx.SITE }}{{ p.url }}">
+{{ ctx.ROBOTS | safe }}
+{% else %}
+<meta name="robots" content="noindex, follow">
+{% endif %}
+{{ ctx.PRELOAD | safe }}
+<link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="{{ 'article' if p.type in ['guide', 'switch'] else 'website' }}">
+<meta property="og:site_name" content="HappySpoon">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="{{ p.h1 }}">
+<meta property="og:description" content="{{ p.description }}">
+<meta property="og:url" content="{{ ctx.SITE }}{{ p.url }}">
+<meta property="og:image" content="{{ ctx.OG_IMAGE }}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#0E3B31">
+<meta name="apple-itunes-app" content="app-id={{ ctx.APP_STORE_ID }}">
+<script type="application/ld+json">{{ ld | safe }}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav aria-label="Main"><div class="wrap">
+  <a class="brand" href="/">{{ ctx.MARK | safe }}<span>HappySpoon</span></a>
+  <div class="links">
+    {% for n in nav %}
+    <a href="{{ n.url }}"{% if n.url == p.url %} aria-current="page"{% endif %}>{{ n.nav }}</a>
+    {% endfor %}
+    <a class="cta" href="#get">Get the app</a>
+  </div>
+</div></nav>
+<main id="main" class="wrap">
+<article>
+  {% if p.eyebrow is defined %}<p class="eyebrow">{{ p.eyebrow }}</p>{% endif %}
+  <h1>{{ p.h1 }}</h1>
+  {% if p.lede is defined %}<p class="lede">{{ p.lede }}</p>{% endif %}
+  <p class="date">Updated <time datetime="{{ p.updated }}">{{ updated_human }}</time></p>
+  {{ p.body_html | safe }}
+</article>
+</main>
+<section id="get" class="get"><div class="wrap">
+  <h2>Every meal this week, already decided.</h2>
+  <p>HappySpoon is a meal planner app for iPhone and Android. Planning by hand is free, and your first two AI-planned weeks are free.</p>
+  <div class="badges">{{ ctx.BADGES | safe }}</div>
+</div></section>
+<footer><div class="wrap">
+  <span>© 2026 HappySpoon · taplove designs</span>
+  <span>
+    {% for n in ctx.FOOTER %}<a href="{{ n.url }}">{{ n.label }}</a> · {% endfor %}<a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="mailto:hello@happyspoonapp.com">Contact</a>
+  </span>
+</div></footer>
+</body>
+</html>

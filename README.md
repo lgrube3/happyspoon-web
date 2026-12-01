@@ -28,6 +28,16 @@ Font filenames are a hash of the subsetted bytes, so a rebuild that changes
 nothing changes no URLs (`SOURCE_DATE_EPOCH` is pinned to keep fontTools
 deterministic). Stale files are pruned automatically.
 
+## Content pages
+Everything except the landing and legal pages is Markdown in `content/`
+(`content/switch/mealime.md` is served at `/switch/mealime`). `sitegen/` renders
+them through `templates/page.html.j2` with the shared stylesheet in
+`assets_src/css/site.css`; `build.py` calls it, so there is still one command.
+The build fails on duplicate titles, thin pages, broken internal links, orphan
+pages, em dashes, medical-claim words and characters outside the font charset.
+A page's "Updated" date, `dateModified` and sitemap `lastmod` all come from the
+last commit that touched its content file.
+
 ## Editing
 - Landing content/design: edit in the design project, export a new bundle to
   `_source/bundle.html`, rebuild.
