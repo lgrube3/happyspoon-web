@@ -23,6 +23,7 @@ import datetime
 import hashlib
 import html
 import json
+import unicodedata
 import os
 import re
 import subprocess
@@ -61,18 +62,52 @@ SOURCES = os.path.join(ROOT, "data", "sources")
 BANS = os.path.join(ROOT, "data", "generated", "bans.json")
 
 
+def _shown(terms):
+    """The check's word list as a reader needs it: no repeats, no plural when
+    the singular is listed (the check matches both from the singular), and no
+    accented spelling when the plain one is listed."""
+    have, out = set(terms), []
+    for t in dict.fromkeys(terms):
+        plain = unicodedata.normalize("NFKD", t).encode("ascii", "ignore").decode()
+        if plain != t and plain in have:
+            continue
+        if (t.endswith("s") and t[:-1] in have) or (t.endswith("es") and t[:-2] in have):
+            continue
+        out.append(t)
+    return out
+
+
 def _bans(phrases):
     """Table of what the product's after-plan check looks for, per typed rule.
-    Read from the product snapshot, never retyped."""
-    known = {b["phrase"]: b["terms"] for b in json.load(open(BANS, encoding="utf-8"))["bans"]}
-    rows, problems = [], []
+    Read from the product snapshot, never retyped. A list that contains an
+    earlier row's whole list says so instead of repeating it, and a long list
+    shows its first few words with the rest behind an expander."""
+    snap = {b["phrase"]: b for b in json.load(open(BANS, encoding="utf-8"))["bans"]}
+    rows, problems, seen = [], [], []
+    esc = lambda t: html.escape(t, quote=False)
     for ph in phrases:
-        if ph not in known:
+        if ph not in snap:
             problems.append(f'ban phrase "{ph}" is not in the product snapshot')
             continue
-        terms = list(dict.fromkeys(known[ph]))
-        rows.append(f"<tr><td>{html.escape(ph, quote=False)}</td>"
-                    f'<td class="terms">{html.escape(", ".join(terms), quote=False)}</td></tr>')
+        terms = _shown(snap[ph]["terms"])
+        # largest earlier lists that sit wholly inside this one
+        inside, rest = [], list(terms)
+        for name, earlier in sorted(seen, key=lambda x: -len(x[1])):
+            if len(earlier) > 1 and set(earlier) <= set(rest):
+                inside.append(name)
+                rest = [t for t in rest if t not in set(earlier)]
+        if inside:
+            names = " and ".join(f"&ldquo;{esc(n)}&rdquo;" for n in inside)
+            cell = f"Everything under {names}" + (f", plus {esc(', '.join(rest))}" if rest else "")
+        elif len(terms) > 10:
+            cell = (f"<details><summary>{esc(', '.join(terms[:6]))} and {len(terms) - 6} more</summary>"
+                    f"<p>{esc(', '.join(terms))}</p></details>")
+        else:
+            cell = esc(", ".join(terms))
+        seen.append((ph, terms))
+        also = snap[ph].get("also") or []
+        alt = f'<span class="also">Also: {esc(", ".join(also))}</span>' if also else ""
+        rows.append(f'<tr><td>{esc(ph)}{alt}</td><td class="terms">{cell}</td></tr>')
     return ('<table class="bans"><thead><tr><th>If you type</th><th>Words the check looks for</th></tr></thead>'
             "<tbody>" + "".join(rows) + "</tbody></table>"), problems
 

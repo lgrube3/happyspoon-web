@@ -42,8 +42,21 @@ process.stdout.write(JSON.stringify(out));
 # Food bans a household is likely to type, compiled by the same code that
 # checks a generated week. The site shows the resulting word lists as they are,
 # so a page can never promise a wider check than the product runs.
-BAN_PHRASES = ["no dairy", "no milk", "no eggs", "no fish", "no shellfish", "no nuts", "no tree nuts",
-               "no peanuts", "no soy", "no sesame", "no gluten", "no wheat"]
+# Each ban the allergies page documents, with other phrasings that must switch
+# on the very same check. The tool fails if one of them stops matching.
+BAN_PHRASES = {
+    "no dairy": ["no milk", "dairy-free", "milk allergy", "lactose intolerant"],
+    "no eggs": ["egg-free", "egg allergy"],
+    "no fish": ["fish allergy"],
+    "no shellfish": ["shellfish allergy"],
+    "no peanuts": ["peanut-free", "peanut allergy"],
+    "no tree nuts": ["tree nut allergy"],
+    "no nuts": ["nut-free", "nut allergy"],
+    "no soy": ["soy-free", "soy allergy"],
+    "no sesame": ["sesame-free", "sesame allergy"],
+    "no wheat": ["wheat-free", "wheat allergy"],
+    "no gluten": ["gluten-free", "celiac", "gluten intolerance"],
+}
 BANS_JS = r"""
 const { compileConstraints } = require("./utils/ruleConstraints");
 const out = JSON.parse(process.argv[1]).map((phrase) => {
@@ -106,7 +119,14 @@ for card in app:
     open(path, "w", encoding="utf-8").write(new)
     print("wrote", os.path.relpath(path, ROOT))
 
-bans = json.loads(run(["node", "-e", BANS_JS, json.dumps(BAN_PHRASES)], SERVER))
+_phrases = list(BAN_PHRASES) + [a for also in BAN_PHRASES.values() for a in also]
+_terms = {b["phrase"]: b["terms"] for b in json.loads(run(["node", "-e", BANS_JS, json.dumps(_phrases)], SERVER))}
+bans = []
+for phrase, also in BAN_PHRASES.items():
+    for a in also:
+        if set(_terms[a]) != set(_terms[phrase]):
+            problems.append(f'"{a}" no longer checks the same words as "{phrase}"')
+    bans.append({"phrase": phrase, "also": also, "terms": _terms[phrase]})
 bans_path = os.path.join(ROOT, "data", "generated", "bans.json")
 bans_new = json.dumps({"bans": bans}, indent=1, ensure_ascii=False) + "\n"
 if not os.path.exists(bans_path) or open(bans_path, encoding="utf-8").read() != bans_new:

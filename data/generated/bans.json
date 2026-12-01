@@ -2,6 +2,12 @@
  "bans": [
   {
    "phrase": "no dairy",
+   "also": [
+    "no milk",
+    "dairy-free",
+    "milk allergy",
+    "lactose intolerant"
+   ],
    "terms": [
     "milk",
     "cheese",
@@ -23,27 +29,54 @@
     "cream cheese",
     "sour cream",
     "paneer",
-    "mascarpone"
-   ]
-  },
-  {
-   "phrase": "no milk",
-   "terms": [
-    "milk"
+    "mascarpone",
+    "buttermilk",
+    "half and half",
+    "half-and-half",
+    "kefir",
+    "skyr",
+    "labneh",
+    "creme fraiche",
+    "crème fraîche",
+    "queso",
+    "gruyere",
+    "gruyère",
+    "provolone",
+    "pecorino",
+    "halloumi",
+    "burrata",
+    "gorgonzola",
+    "asiago",
+    "manchego",
+    "havarti",
+    "fontina",
+    "camembert",
+    "monterey jack",
+    "pepper jack",
+    "colby"
    ]
   },
   {
    "phrase": "no eggs",
+   "also": [
+    "egg-free",
+    "egg allergy"
+   ],
    "terms": [
     "egg",
     "eggs",
     "mayonnaise",
     "mayo",
-    "aioli"
+    "aioli",
+    "meringue",
+    "hollandaise"
    ]
   },
   {
    "phrase": "no fish",
+   "also": [
+    "fish allergy"
+   ],
    "terms": [
     "fish",
     "salmon",
@@ -77,6 +110,9 @@
   },
   {
    "phrase": "no shellfish",
+   "also": [
+    "shellfish allergy"
+   ],
    "terms": [
     "shrimp",
     "prawn",
@@ -90,11 +126,32 @@
     "mussel",
     "mussels",
     "oyster",
-    "oysters"
+    "oysters",
+    "crawfish",
+    "crayfish",
+    "langoustine",
+    "calamari",
+    "squid",
+    "octopus"
    ]
   },
   {
-   "phrase": "no nuts",
+   "phrase": "no peanuts",
+   "also": [
+    "peanut-free",
+    "peanut allergy"
+   ],
+   "terms": [
+    "peanut",
+    "peanuts",
+    "groundnut"
+   ]
+  },
+  {
+   "phrase": "no tree nuts",
+   "also": [
+    "tree nut allergy"
+   ],
    "terms": [
     "almond",
     "almonds",
@@ -108,65 +165,262 @@
     "pistachios",
     "hazelnut",
     "hazelnuts",
+    "filbert",
+    "macadamia",
+    "brazil nut",
+    "pine nut",
+    "nut",
+    "nuts",
+    "marzipan",
+    "praline",
+    "frangipane",
+    "nutella",
+    "pesto"
+   ]
+  },
+  {
+   "phrase": "no nuts",
+   "also": [
+    "nut-free",
+    "nut allergy"
+   ],
+   "terms": [
+    "almond",
+    "almonds",
+    "walnut",
+    "walnuts",
+    "pecan",
+    "pecans",
+    "cashew",
+    "cashews",
+    "pistachio",
+    "pistachios",
+    "hazelnut",
+    "hazelnuts",
+    "filbert",
+    "macadamia",
+    "brazil nut",
+    "pine nut",
+    "nut",
+    "nuts",
+    "marzipan",
+    "praline",
+    "frangipane",
+    "nutella",
+    "pesto",
     "peanut",
     "peanuts",
-    "nut",
-    "nuts"
-   ]
-  },
-  {
-   "phrase": "no tree nuts",
-   "terms": [
-    "tree nuts"
-   ]
-  },
-  {
-   "phrase": "no peanuts",
-   "terms": [
-    "peanut",
-    "peanuts"
+    "groundnut"
    ]
   },
   {
    "phrase": "no soy",
+   "also": [
+    "soy-free",
+    "soy allergy"
+   ],
    "terms": [
     "soy",
     "tofu",
     "tempeh",
     "edamame",
     "soy sauce",
-    "miso"
+    "miso",
+    "soybean",
+    "soya",
+    "tamari",
+    "shoyu",
+    "natto",
+    "teriyaki",
+    "hoisin"
    ]
   },
   {
    "phrase": "no sesame",
+   "also": [
+    "sesame-free",
+    "sesame allergy"
+   ],
    "terms": [
-    "sesame"
-   ]
-  },
-  {
-   "phrase": "no gluten",
-   "terms": [
-    "wheat",
-    "flour",
-    "bread",
-    "pasta",
-    "couscous",
-    "orzo",
-    "barley",
-    "rye",
-    "crouton",
-    "croutons",
-    "panko",
-    "breadcrumbs",
-    "flour tortilla",
-    "flour tortillas"
+    "sesame",
+    "tahini",
+    "hummus",
+    "halva",
+    "halvah",
+    "gomasio",
+    "furikake",
+    "za'atar",
+    "zaatar",
+    "everything bagel"
    ]
   },
   {
    "phrase": "no wheat",
+   "also": [
+    "wheat-free",
+    "wheat allergy"
+   ],
    "terms": [
-    "wheat"
+    "wheat",
+    "flour",
+    "semolina",
+    "durum",
+    "spelt",
+    "farro",
+    "farina",
+    "bulgur",
+    "freekeh",
+    "kamut",
+    "einkorn",
+    "emmer",
+    "triticale",
+    "seitan",
+    "graham",
+    "bread",
+    "breadcrumbs",
+    "panko",
+    "crouton",
+    "croutons",
+    "breaded",
+    "pita",
+    "naan",
+    "bagel",
+    "baguette",
+    "ciabatta",
+    "sourdough",
+    "focaccia",
+    "brioche",
+    "croissant",
+    "bun",
+    "flatbread",
+    "cornbread",
+    "english muffin",
+    "tortilla",
+    "pretzel",
+    "cracker",
+    "pie crust",
+    "pizza dough",
+    "pizza crust",
+    "puff pastry",
+    "phyllo",
+    "filo",
+    "wonton",
+    "gyoza",
+    "potsticker",
+    "dumpling",
+    "pasta",
+    "spaghetti",
+    "penne",
+    "macaroni",
+    "linguine",
+    "fettuccine",
+    "lasagna",
+    "lasagne",
+    "rigatoni",
+    "fusilli",
+    "farfalle",
+    "tortellini",
+    "ravioli",
+    "gnocchi",
+    "orzo",
+    "couscous",
+    "noodle",
+    "ramen",
+    "udon",
+    "soba",
+    "lo mein",
+    "chow mein",
+    "soy sauce",
+    "shoyu",
+    "teriyaki",
+    "hoisin"
+   ]
+  },
+  {
+   "phrase": "no gluten",
+   "also": [
+    "gluten-free",
+    "celiac",
+    "gluten intolerance"
+   ],
+   "terms": [
+    "wheat",
+    "flour",
+    "semolina",
+    "durum",
+    "spelt",
+    "farro",
+    "farina",
+    "bulgur",
+    "freekeh",
+    "kamut",
+    "einkorn",
+    "emmer",
+    "triticale",
+    "seitan",
+    "graham",
+    "bread",
+    "breadcrumbs",
+    "panko",
+    "crouton",
+    "croutons",
+    "breaded",
+    "pita",
+    "naan",
+    "bagel",
+    "baguette",
+    "ciabatta",
+    "sourdough",
+    "focaccia",
+    "brioche",
+    "croissant",
+    "bun",
+    "flatbread",
+    "cornbread",
+    "english muffin",
+    "tortilla",
+    "pretzel",
+    "cracker",
+    "pie crust",
+    "pizza dough",
+    "pizza crust",
+    "puff pastry",
+    "phyllo",
+    "filo",
+    "wonton",
+    "gyoza",
+    "potsticker",
+    "dumpling",
+    "pasta",
+    "spaghetti",
+    "penne",
+    "macaroni",
+    "linguine",
+    "fettuccine",
+    "lasagna",
+    "lasagne",
+    "rigatoni",
+    "fusilli",
+    "farfalle",
+    "tortellini",
+    "ravioli",
+    "gnocchi",
+    "orzo",
+    "couscous",
+    "noodle",
+    "ramen",
+    "udon",
+    "soba",
+    "lo mein",
+    "chow mein",
+    "soy sauce",
+    "shoyu",
+    "teriyaki",
+    "hoisin",
+    "barley",
+    "rye",
+    "malt",
+    "beer"
    ]
   }
  ]

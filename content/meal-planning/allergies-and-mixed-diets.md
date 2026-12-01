@@ -7,7 +7,7 @@ eyebrow: "Meal planning help"
 crumb: "Allergies and mixed diets"
 lede: "A meal planner can keep a food out of your week. It cannot read a label for you. Here is exactly where that line sits in HappySpoon."
 published: 2026-11-30
-bans: ["no dairy", "no eggs", "no fish", "no shellfish", "no nuts", "no peanuts", "no soy", "no gluten", "no sesame", "no milk", "no wheat", "no tree nuts"]
+bans: ["no dairy", "no eggs", "no fish", "no shellfish", "no peanuts", "no tree nuts", "no nuts", "no soy", "no sesame", "no wheat", "no gluten"]
 ---
 
 ## The short version
@@ -30,24 +30,26 @@ Food allergy is common. In large US surveys, an estimated 10.8 percent of adults
 
 ## How HappySpoon handles a banned food
 
-1. **You type the rule** in plain words: "No peanuts". One food per rule works best.
+1. **You type the rule** in plain words: "No peanuts", "nut allergy" or "we are gluten-free". One food per rule works best.
 2. **The planner is told** before it writes the week.
-3. **Code checks the result.** Every meal's name and ingredient list is scanned for the food and its common forms.
+3. **Code checks the result.** Every meal's name and ingredient list is scanned for the food, its common forms and its usual hidden sources.
 4. **A meal that breaks the rule is replaced** once, and the replacement is checked too.
 5. **If that fails, the slot is left for you** to fill by hand, with a note saying which rule it broke.
 
 ## Exactly what the check looks for
 
-This table is copied from the product, not written by hand. If a word is not listed, the check will not catch it.
+This table is copied from the product, not written by hand. If a word is not listed, the check will not catch it. Each word also matches its plural.
 
 [[bans]]
 
 How to use this:
 
-- **Type the broad word.** "No dairy" checks the whole list above. "No milk" checks one word. "No gluten" covers more than "no wheat", and "no nuts" more than "no tree nuts".
-- **Add what is missing as its own rule.** Avoiding gluten? Add "No soy sauce". Avoiding sesame? Add "No tahini".
-- **Phrases like "nut allergy", "celiac" or "lactose intolerant" are not checked in code.** The planner is told, but nothing verifies the result. Use the "No ..." form.
-- **Plant-based swaps are allowed through.** "No dairy" does not flag coconut milk or oat milk.
+- **Say it your way.** Each "Also" phrasing switches on the same check as the rule above it. "Celiac" works like "no gluten", and "lactose intolerant" like "no dairy".
+- **Wheat is not gluten.** "No wheat" leaves barley and rye in. "No gluten" takes them out too.
+- **Peanuts and tree nuts are separate.** "No nuts" covers both.
+- **Add anything missing as its own rule.** Avoiding oats as well as gluten? Add "No oats". Any food works: "No mustard", "No coconut".
+- **Swaps are let through.** An ingredient written as gluten-free, dairy-free, egg-free or nut-free passes, and so do coconut milk, oat milk, rice noodles, corn tortillas and almond flour. So "chicken noodle soup" made with rice noodles is fine.
+- **The check reads the recipe, not the package.** It cannot tell whether the tamari, oats or chocolate you buy is safe. The label can.
 
 ## More than one diet at the table
 
