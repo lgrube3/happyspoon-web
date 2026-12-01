@@ -18,6 +18,12 @@ fda-toxins:
   year: "read December 2026"
   url: "https://www.fda.gov/food/chemical-contaminants-pesticides/natural-toxins-food"
   verified: 2026-12-01
+fda-bbb:
+  title: "Bad Bug Book: Handbook of Foodborne Pathogenic Microorganisms and Natural Toxins, 2nd edition (phytohaemagglutinin chapter)"
+  publisher: "U.S. Food and Drug Administration"
+  year: 2012
+  url: "https://www.fda.gov/media/83271/download"
+  verified: 2026-12-01
 myrdal-2014:
   title: "Flavor-enhancing properties of mushrooms in meat-based dishes in which sodium has been reduced and meat has been partially substituted with mushrooms"
   publisher: "Myrdal Miller et al., Journal of Food Science"

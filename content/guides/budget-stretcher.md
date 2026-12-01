@@ -11,12 +11,10 @@ lede: "Every rule the planner follows when your household turns on the Budget St
 published: 2026-12-01
 rules:
   - n: 1
-    sha: 203a544322
+    sha: 2a2ec22d97
     strength: data
     short: "Dried beans and lentils are on the table most days"
-    evidence: "USDA's price tables put dried pinto beans at 23 cents per cup once cooked, against 72 cents for canned, at 2023 prices [@ers-prices]. Dried costs about a third of what canned does, so the rule's \"roughly half\" understates the saving. The same tables give a yield that works out to a little over six cups of cooked beans from a pound of dried [@ers-prices]. In October 2026, dried beans averaged $1.68 a pound and ground beef $6.76 [@bls-prices]. The kidney-bean warning is real: the FDA says raw or undercooked beans carry a lectin that can cause nausea, severe vomiting and diarrhea, and that canned and properly cooked beans are fine [@fda-toxins]."
-    correction: "The rule says to boil dried beans hard for at least ten minutes. The FDA says to soak them for at least 5 hours and then boil them in fresh water for at least 30 minutes [@fda-toxins]. Follow the FDA's figure, not the rule's."
-    unverified: "The slow-cooker warning is common food-safety advice, but the FDA page we checked does not mention slow cookers."
+    evidence: "USDA's price tables put dried pinto beans at 23 cents per cup once cooked, against 72 cents for canned, at 2023 prices [@ers-prices]. Dried costs about a third of what canned does, so the rule's \"roughly half\" understates the saving. The same tables give a yield that works out to a little over six cups of cooked beans from a pound of dried [@ers-prices]. In October 2026, dried beans averaged $1.68 a pound and ground beef $6.76 [@bls-prices]. The cooking instructions are the FDA's. Raw or undercooked beans, kidney beans most of all, carry a lectin that can cause nausea, severe vomiting and diarrhea. The FDA says to soak them for at least 5 hours and then boil them in fresh water for at least 30 minutes [@fda-toxins]. Its food-safety handbook adds that slow cookers do not get hot enough to destroy the toxin in kidney beans [@fda-bbb]. Canned beans are already cooked."
   - n: 2
     sha: cc9afe0d27
     strength: experiment
@@ -132,7 +130,7 @@ Open any rule to see its exact wording, the evidence behind it and the sources.
 
 - **Who wrote it:** the HappySpoon team, from published prices and research, using AI tools to help search and summarize.
 - **How it was checked:** every source below was opened and checked against the claim it supports on December 1, 2026.
-- **Where a rule falls short of its source:** we say so inside the rule, next to the exact wording.
+- **Where a rule fell short of its source, we changed the rule.** Rule 1 used to say to boil dried beans for at least ten minutes. On December 1, 2026 it was corrected to the FDA's advice.
 - **What we could not confirm:** marked "Not re-checked" inside the rule it belongs to.
 - **Our arithmetic:** where we divided one published figure by another, the text says so.
 - **Not medical advice:** nobody on the team is a doctor, a registered dietitian or a food safety specialist. This is food planning guidance and not medical advice. For storage and cooking safety, follow the official sources linked below.

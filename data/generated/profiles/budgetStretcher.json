@@ -115,8 +115,8 @@
  "rules": [
   {
    "n": 1,
-   "text": "Dried beans and lentils anchor the week: pinto, black, and navy beans, brown lentils, chickpeas, and split peas land on the table most days, in soups, stews, rice plates, and tacos. A pound of dried beans cooks up to about six cups, which comes out near a quarter for a full cup of cooked beans and roughly half what the same beans cost in a can, and canned beans stay a perfectly good shortcut on a hard night, drained and rinsed. Dried beans get a hard rolling boil of at least ten minutes before they settle into a long low simmer, and dried kidney beans never start out in a slow cooker, which does not get hot enough to break down the toxin they carry raw.",
-   "sha": "203a544322",
+   "text": "Dried beans and lentils anchor the week: pinto, black, and navy beans, brown lentils, chickpeas, and split peas land on the table most days, in soups, stews, rice plates, and tacos. A pound of dried beans cooks up to about six cups, which comes out near a quarter for a full cup of cooked beans and roughly half what the same beans cost in a can, and canned beans stay a perfectly good shortcut on a hard night, drained and rinsed. Dried beans soak for at least five hours, get drained, and then boil hard in fresh water for at least thirty minutes before they settle into a long low simmer, and dried kidney beans never start out in a slow cooker, which does not get hot enough to break down the toxin they carry raw.",
+   "sha": "2a2ec22d97",
    "enforced": false,
    "constraints": [
     {
@@ -211,7 +211,7 @@
   }
  ],
  "provenance": {
-  "server": "fd3550e",
+  "server": "8f2b195",
   "app": "b55bd8d"
  }
 }
